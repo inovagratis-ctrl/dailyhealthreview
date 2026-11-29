@@ -44,11 +44,11 @@ def fetch_clickbank_orders():
         return {"success": False, "error": str(ex), "orders": [], "total_amount": 0.0, "total_count": 0}
 
 
+
 CLOUDFLARE_EMAIL = os.environ.get("CLOUDFLARE_EMAIL", "inovagratis@gmail.com")
 CLOUDFLARE_API_KEY = os.environ.get("CLOUDFLARE_API_KEY", "")
 CLOUDFLARE_ZONE_ID = os.environ.get("CLOUDFLARE_ZONE_ID", "ccb33dfd970c8907b88102f297aa179a")
 
-# Load fallback from local config file if not set in environment
 if not CLOUDFLARE_API_KEY:
     try:
         _cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cloudflare_config.json")
@@ -60,6 +60,57 @@ if not CLOUDFLARE_API_KEY:
                 CLOUDFLARE_ZONE_ID = _cfg.get("zone_id", CLOUDFLARE_ZONE_ID)
     except Exception:
         pass
+
+# Full catalog of 47 products mapped with their specific review and outgoing links
+PRODUCT_CATALOG = [
+    {"num": "01", "name": "FIMAVYN™", "slug": "fimavyn", "links": ["/fimavyn-metabolic-activation-report", "/fimavyn-metabolic-drops-secret", "/showcase/fimavyn"]},
+    {"num": "02", "name": "CoreVital Burn™", "slug": "corevital", "links": ["/staging/corevital-burn", "/corevital-burn-review", "/corevital-berberine-burn-secret", "/showcase/corevital"]},
+    {"num": "03", "name": "Advanced Collagen PLUS™", "slug": "collagen", "links": ["/advanced-collagen-plus-report", "/advanced-collagen-review", "/advanced-collagen-firmness-secret", "/showcase/advanced-collagen"]},
+    {"num": "04", "name": "Joint Eternal™", "slug": "joint-eternal", "links": ["/joint-eternal-review", "/joint-eternal-mobility-report", "/joint-eternal-mobility-secret", "/showcase/joint-eternal"]},
+    {"num": "05", "name": "Advanced Joint Support™", "slug": "jointsupport", "links": ["/advanced-joint-support-report", "/advanced-joint-review", "/advanced-joint-cucumbers-secret", "/showcase/advanced-joint"]},
+    {"num": "06", "name": "ProstaVive™", "slug": "prostavive", "links": ["/prostavive-prostate-health-report", "/prostavive-review", "/prostavive-prostate-flow-secret", "/showcase/prostavive"]},
+    {"num": "07", "name": "Java Burn™", "slug": "javaburn", "links": ["/java-burn-coffee-ritual-report", "/java-burn-review", "/javaburn-morning-coffee-secret", "/showcase/java-burn"]},
+    {"num": "08", "name": "Cardio Slim Tea™", "slug": "cardioslim", "links": ["/cardioslim-tea-cardio-support-report", "/cardioslim-tea-review", "/cardioslim-tea-cardio-secret", "/showcase/cardioslim"]},
+    {"num": "09", "name": "SpartaMax™", "slug": "spartamax", "links": ["/spartamax-vitality-gummies-report", "/spartamax-review", "/spartamax-male-vitality-secret", "/showcase/spartamax"]},
+    {"num": "10", "name": "Neotonics™", "slug": "neotonics", "links": ["/neotonics-skin-gut-report", "/neotonics-review", "/neotonics-gut-skin-secret", "/showcase/neotonics"]},
+    {"num": "11", "name": "GlucoTrust™", "slug": "glucotrust", "links": ["/glucotrust-review", "/glucotrust-sleep-glucose-secret", "/showcase/glucotrust"]},
+    {"num": "12", "name": "PhytoMem One™", "slug": "phytomem", "links": ["/phytomem-memory-formula-report", "/phytomem-review", "/phytomem-memory-recall-secret", "/showcase/phytomem"]},
+    {"num": "13", "name": "Advanced Amino Formula™", "slug": "amino", "links": ["/advanced-amino-formula-report", "/advanced-amino-review", "/advanced-amino-cellular-secret", "/showcase/advanced-amino"]},
+    {"num": "14", "name": "All Day Slimming Tea™", "slug": "slimmingtea", "links": ["/all-day-slimming-tea-report", "/all-day-slimming-tea-review", "/alldayslimming-tea-detox-secret", "/showcase/all-day-slimming-tea"]},
+    {"num": "15", "name": "FemiCore™", "slug": "femicore", "links": ["/femicore-pelvic-health-report", "/femicore-review", "/femicore-pelvic-floor-secret", "/showcase/femicore"]},
+    {"num": "16", "name": "Lymph Tonic™", "slug": "lymphtonic", "links": ["/lymphtonic-drainage-report", "/lymphtonic-review", "/lymphtonic-drainage-secret", "/showcase/lymphtonic"]},
+    {"num": "17", "name": "Audifort™", "slug": "audifort", "links": ["/audifort-hearing-support-report", "/audifort-review", "/audifort-hearing-clarity-secret", "/showcase/audifort"]},
+    {"num": "18", "name": "NeuroVera™", "slug": "neurovera", "links": ["/neurovera-brain-clarity-report", "/neurovera-review", "/neurovera-nerve-calm-secret", "/showcase/neurovera"]},
+    {"num": "19", "name": "VisiFlora™", "slug": "visiflora", "links": ["/visiflora-vision-report", "/visiflora-review", "/visiflora-eye-retina-secret", "/showcase/visiflora"]},
+    {"num": "20", "name": "CircO2®", "slug": "circo2", "links": ["/circo2-nitric-oxide-report", "/circo2-review", "/circo2-nitric-oxide-secret", "/showcase/circo2"]},
+    {"num": "21", "name": "Advanced Memory Formula™", "slug": "memory", "links": ["/advanced-memory-formula-guide", "/advanced-memory-review", "/advanced-memory-brain-secret", "/showcase/advanced-memory"]},
+    {"num": "22", "name": "CleanseSana™", "slug": "cleansesana", "links": ["/cleansesana-gut-reboot", "/cleansesana-review", "/cleansesana-colon-waste-secret", "/showcase/cleansesana"]},
+    {"num": "23", "name": "Nagano Lean Body Tonic", "slug": "nagano", "links": ["/nagano-tonic-review", "/nagano-japanese-tonic-secret", "/showcase/nagano"]},
+    {"num": "24", "name": "Sugar Defender®", "slug": "sugardefender", "links": ["/sugar-defender-guide", "/sugar-defender-review", "/sugar-defender-glucose-secret", "/showcase/sugar-defender"]},
+    {"num": "25", "name": "ProDentim®", "slug": "prodentim", "links": ["/prodentim-report", "/prodentim-review", "/prodentim-purple-mineral-secret", "/showcase/prodentim"]},
+    {"num": "26", "name": "Kerassentials®", "slug": "kerassentials", "links": ["/kerassentials-nail-fungus-report", "/kerassentials-review", "/kerassentials-nail-clear-secret", "/showcase/kerassentials"]},
+    {"num": "27", "name": "NanoDefense Pro™", "slug": "nanodefensepro", "links": ["/nanodefense-pro-nanotechnology-report", "/nanodefense-pro-review", "/nanodefense-nanotech-drops-secret", "/showcase/nanodefense-pro"]},
+    {"num": "28", "name": "Synaptigen™", "slug": "synaptigen", "links": ["/synaptigen-memory-formula-report", "/synaptigen-review", "/synaptigen-synapse-clarity-secret", "/showcase/synaptigen"]},
+    {"num": "29", "name": "Metanail Complex™", "slug": "metanail", "links": ["/metanail-complex-nail-fungus-report", "/metanail-review", "/metanail-20in1-complex-secret", "/showcase/metanail"]},
+    {"num": "30", "name": "Joint Genesis™", "slug": "jointgenesis", "links": ["/joint-genesis-synovial-fluid-report", "/joint-genesis-review", "/jointgenesis-synovial-fluid-secret", "/showcase/joint-genesis"]},
+    {"num": "31", "name": "Synevra Lift & Lock", "slug": "synevra", "links": ["/synevra-lift-and-lock-report", "/synevra-review", "/synevra-lift-and-lock-secret", "/showcase/synevra"]},
+    {"num": "32", "name": "Nitric Boost Ultra™", "slug": "nitricboost", "links": ["/nitric-boost-ultra-erection-formula-report", "/nitric-boost-review", "/nitricboost-male-stamina-secret", "/showcase/nitric-boost"]},
+    {"num": "33", "name": "Liv Pure™", "slug": "livpure", "links": ["/liv-pure-liver-fat-burning-report", "/liv-pure-review", "/livpure-liver-purification-secret", "/showcase/liv-pure"]},
+    {"num": "34", "name": "DentaBiome™", "slug": "dentabiome", "links": ["/dentabiome-oral-postbiotic-report", "/dentabiome-review", "/dentabiome-postbiotic-mouth-secret", "/showcase/dentabiome"]},
+    {"num": "35", "name": "Yu Sleep™", "slug": "yusleep", "links": ["/yusleep-deep-rest-report", "/yusleep-review", "/yusleep-deep-rest-secret", "/showcase/yusleep"]},
+    {"num": "36", "name": "PrimeBiome™", "slug": "primebiome", "links": ["/primebiome-gut-skin-axis-report", "/primebiome-review", "/primebiome-gut-dermal-secret", "/showcase/primebiome"]},
+    {"num": "37", "name": "KetoSana® Drops", "slug": "ketosana", "links": ["/ketosana-metabolic-report", "/ketosana-review", "/ketosana-metabolic-drops-secret", "/showcase/ketosana"]},
+    {"num": "38", "name": "LigneSana® Gouttes", "slug": "lignesana", "links": ["/showcase/lignesana", "/go/lignesana"]},
+    {"num": "39", "name": "ColestZen™", "slug": "colestzen", "links": ["/colestzen-review", "/showcase/colestzen", "/go/colestzen"]},
+    {"num": "40", "name": "Livarix™", "slug": "livarix", "links": ["/livarix-review", "/showcase/livarix", "/go/livarix"]},
+    {"num": "41", "name": "NerveCalm™", "slug": "nervecalm", "links": ["/nervecalm-review", "/showcase/nervecalm", "/go/nervecalm"]},
+    {"num": "42", "name": "SynoGut™", "slug": "synogut", "links": ["/synogut-review", "/showcase/synogut", "/go/synogut"]},
+    {"num": "43", "name": "VigorSana™", "slug": "vigorsana", "links": ["/vigorsana-review", "/showcase/vigorsana", "/go/vigorsana"]},
+    {"num": "44", "name": "Nerve Fresh™", "slug": "nerve-fresh", "links": ["/nerve-fresh-review", "/showcase/nerve-fresh", "/go/nerve-fresh"]},
+    {"num": "45", "name": "Quietum Plus™", "slug": "quietum-plus", "links": ["/quietum-plus-review", "/showcase/quietum-plus", "/go/quietum-plus"]},
+    {"num": "46", "name": "ZenCortex™", "slug": "zencortex", "links": ["/zencortex-review", "/showcase/zencortex", "/go/zencortex"]},
+    {"num": "47", "name": "NervoGen Pro™", "slug": "nervogen", "links": ["/nervogen-pro-review", "/showcase/nervogen", "/go/nervogen"]}
+]
 
 _traffic_cache = {"timestamp": 0, "data": None}
 
@@ -122,78 +173,75 @@ def fetch_cloudflare_traffic(hours=24, force=False):
         for it in items:
             p = it.get('dimensions', {}).get('clientRequestPath', '').strip().rstrip('/')
             c = it.get('count', 0)
-            if p:
+            if p and not any(p.endswith(ext) for ext in ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.woff', '.ico', '.css', '.js']):
                 path_counts[p] = path_counts.get(p, 0) + c
 
-        go_clicks = {}
-        review_views = {}
-        total_go_clicks = 0
-        total_review_views = 0
+        total_views = 0
+        total_clicks = 0
+        products_result = {}
+        top_product = {"slug": "None", "name": "None", "clicks": 0, "views": 0, "ctr": "0.0%"}
 
-        for path, count in path_counts.items():
-            if any(path.endswith(ext) for ext in ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.woff', '.ico', '.css', '.js']):
-                continue
-            
-            if '/go/' in path:
-                slug = path.split('/go/')[-1].strip('/').lower()
-                go_clicks[slug] = go_clicks.get(slug, 0) + count
-                total_go_clicks += count
-            elif any(k in path for k in ['-review', '-report', '-guide', '/claire/', '/staging/', '-secret']):
-                review_views[path] = review_views.get(path, 0) + count
-                total_review_views += count
+        for prod in PRODUCT_CATALOG:
+            slug = prod["slug"]
+            clean_slug = slug.replace('-', '').lower()
 
-        known_products = [
-            'fimavyn', 'audifort', 'nagano', 'lymphtonic', 'neurovera', 'neotonics', 
-            'sugar-defender', 'prodentim', 'slimmingtea', 'amino', 'cardioslim', 
-            'joint-support', 'collagen', 'spartamax', 'circo2', 'memory', 
-            'corevital', 'yusleep', 'primebiome', 'joint-eternal', 'prostavive', 
-            'javaburn', 'kerassentials', 'nanodefensepro', 'synaptigen', 'metanail', 
-            'jointgenesis', 'synevra', 'nitric-boost', 'livpure', 'dentabiome', 
-            'visiflora', 'glucotrust', 'phytomem', 'cleansesana', 'ketosana', 
-            'metabosana', 'lignesana', 'floravitasana', 'vigorsana', 'slimsana', 
-            'colestzen', 'livarix', 'boostaro', 'aquasculpt', 'nerve-fresh', 'femicore'
-        ]
-
-        products_data = {}
-        top_prod = {"slug": "None", "clicks": 0, "views": 0, "ctr": "0.0%"}
-
-        for slug in known_products:
-            clean_s = slug.replace('-', '').lower()
-            clicks = 0
-            for gs, gc in go_clicks.items():
-                if gs == slug or gs.replace('-', '') == clean_s:
-                    clicks += gc
-
+            # Views calculation
             views = 0
-            for rp, rv in review_views.items():
-                rp_lower = rp.lower()
-                if slug in rp_lower or (len(clean_s) > 4 and clean_s in rp_lower):
-                    views += rv
+            for l in prod["links"]:
+                views += path_counts.get(l, 0)
+
+            # Additional path matching
+            for p, count in path_counts.items():
+                p_lower = p.lower()
+                if not p_lower.startswith('/go/') and (slug in p_lower or (len(clean_slug) > 4 and clean_slug in p_lower)):
+                    if p not in prod["links"]:
+                        views += count
+
+            # Clicks calculation
+            clicks = path_counts.get(f'/go/{slug}', 0)
+            if '-' in slug:
+                clicks += path_counts.get(f'/go/{clean_slug}', 0)
+            else:
+                for p, count in path_counts.items():
+                    if p.startswith('/go/') and clean_slug == p.replace('/go/', '').replace('-', ''):
+                        if p != f'/go/{slug}':
+                            clicks += count
 
             ctr_num = (clicks / views * 100) if views > 0 else 0.0
             ctr_str = f"{ctr_num:.1f}%"
 
-            products_data[slug] = {
+            products_result[slug] = {
+                "num": prod["num"],
+                "name": prod["name"],
                 "views": views,
                 "clicks": clicks,
                 "ctr": ctr_str,
                 "ctr_num": ctr_num
             }
 
-            if clicks > top_prod["clicks"]:
-                top_prod = {"slug": slug, "clicks": clicks, "views": views, "ctr": ctr_str}
+            total_views += views
+            total_clicks += clicks
 
-        overall_ctr_num = (total_go_clicks / total_review_views * 100) if total_review_views > 0 else 0.0
+            if clicks > top_product["clicks"]:
+                top_product = {
+                    "slug": slug,
+                    "name": prod["name"],
+                    "clicks": clicks,
+                    "views": views,
+                    "ctr": ctr_str
+                }
+
+        overall_ctr = f"{(total_clicks / total_views * 100):.1f}%" if total_views > 0 else "0.0%"
 
         result = {
             "success": True,
             "period_hours": hours,
             "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "total_presell_visits": total_review_views,
-            "total_offer_clicks": total_go_clicks,
-            "overall_ctr": f"{overall_ctr_num:.1f}%",
-            "top_product": top_prod,
-            "products": products_data
+            "total_presell_visits": total_views,
+            "total_offer_clicks": total_clicks,
+            "overall_ctr": overall_ctr,
+            "top_product": top_product,
+            "products": products_result
         }
 
         _traffic_cache["timestamp"] = now_ts
@@ -206,7 +254,7 @@ def fetch_cloudflare_traffic(hours=24, force=False):
             "total_presell_visits": 0,
             "total_offer_clicks": 0,
             "overall_ctr": "0.0%",
-            "top_product": {"slug": "-", "clicks": 0, "views": 0, "ctr": "0.0%"},
+            "top_product": {"slug": "None", "name": "None", "clicks": 0, "views": 0, "ctr": "0.0%"},
             "products": {}
         }
 
