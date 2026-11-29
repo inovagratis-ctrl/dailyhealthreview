@@ -311,22 +311,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   }
                 }
                 
-                const viewsBadge = pData.views > 0 
-                  ? `<span class="bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 px-2 py-0.5 rounded font-bold" title="${pData.views} visitas na presell"><i class="fa-regular fa-eye text-cyan-400"></i> ${pData.views}</span>` 
-                  : `<span class="text-slate-600">0</span>`;
-                  
-                const clicksBadge = pData.clicks > 0 
-                  ? `<span class="bg-amber-950/80 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded font-bold" title="${pData.clicks} cliques para a oferta"><i class="fa-solid fa-arrow-up-right-from-square text-amber-400"></i> ${pData.clicks}</span>` 
-                  : `<span class="text-slate-600">0</span>`;
-                  
-                const ctrBadge = pData.clicks > 0 
-                  ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5 rounded text-[10px] font-bold" title="Taxa de passagem Presell ➔ Oferta">${pData.ctr}</span>` 
-                  : '';
+                const viewsBadge = `<span class="${pData.views > 0 ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-500/40' : 'bg-slate-900/60 text-slate-500 border border-slate-800'} px-2 py-0.5 rounded font-bold flex items-center gap-1" title="${pData.views} leituras na Presell / Review"><i class="fa-regular fa-eye text-[11px] ${pData.views > 0 ? 'text-cyan-400' : 'text-slate-600'}"></i> ${pData.views}</span>`;
+                
+                const clicksBadge = `<span class="${pData.clicks > 0 ? 'bg-amber-950/80 text-amber-300 border border-amber-500/40' : 'bg-slate-900/60 text-slate-500 border border-slate-800'} px-2 py-0.5 rounded font-bold flex items-center gap-1" title="${pData.clicks} cliques no botão para a Oferta Oficial (/go/)"><i class="fa-solid fa-arrow-up-right-from-square text-[10px] ${pData.clicks > 0 ? 'text-amber-400' : 'text-slate-600'}"></i> ${pData.clicks}</span>`;
+                
+                const ctrBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-black border ${pData.clicks > 0 ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/50 shadow-sm' : 'bg-slate-900/60 text-slate-600 border-slate-800'}" title="Taxa de Passagem (CTR)">${pData.ctr}</span>`;
                 
                 trafficCell.innerHTML = `
-                  <div class="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl bg-slate-950/90 border border-slate-800/80 shadow-md whitespace-nowrap">
                     ${viewsBadge}
-                    <span class="text-slate-600 text-[10px]">➔</span>
+                    <span class="text-slate-600 font-bold text-[10px]">➔</span>
                     ${clicksBadge}
                     ${ctrBadge}
                   </div>
@@ -2869,22 +2863,16 @@ Todas as 5 armas de conversão estão 100% ativas em todos os produtos.`);
                   }
                 }
                 
-                const viewsBadge = pData.views > 0 
-                  ? `<span class="bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 px-2 py-0.5 rounded font-bold" title="${pData.views} visitas na presell"><i class="fa-regular fa-eye text-cyan-400"></i> ${pData.views}</span>` 
-                  : `<span class="text-slate-600">0</span>`;
-                  
-                const clicksBadge = pData.clicks > 0 
-                  ? `<span class="bg-amber-950/80 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded font-bold" title="${pData.clicks} cliques para a oferta"><i class="fa-solid fa-arrow-up-right-from-square text-amber-400"></i> ${pData.clicks}</span>` 
-                  : `<span class="text-slate-600">0</span>`;
-                  
-                const ctrBadge = pData.clicks > 0 
-                  ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5 rounded text-[10px] font-bold" title="Taxa de passagem Presell ➔ Oferta">${pData.ctr}</span>` 
-                  : '';
+                const viewsBadge = `<span class="${pData.views > 0 ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-500/40' : 'bg-slate-900/60 text-slate-500 border border-slate-800'} px-2 py-0.5 rounded font-bold flex items-center gap-1" title="${pData.views} leituras na Presell / Review"><i class="fa-regular fa-eye text-[11px] ${pData.views > 0 ? 'text-cyan-400' : 'text-slate-600'}"></i> ${pData.views}</span>`;
+                
+                const clicksBadge = `<span class="${pData.clicks > 0 ? 'bg-amber-950/80 text-amber-300 border border-amber-500/40' : 'bg-slate-900/60 text-slate-500 border border-slate-800'} px-2 py-0.5 rounded font-bold flex items-center gap-1" title="${pData.clicks} cliques no botão para a Oferta Oficial (/go/)"><i class="fa-solid fa-arrow-up-right-from-square text-[10px] ${pData.clicks > 0 ? 'text-amber-400' : 'text-slate-600'}"></i> ${pData.clicks}</span>`;
+                
+                const ctrBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-black border ${pData.clicks > 0 ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/50 shadow-sm' : 'bg-slate-900/60 text-slate-600 border-slate-800'}" title="Taxa de Passagem (CTR)">${pData.ctr}</span>`;
                 
                 trafficCell.innerHTML = `
-                  <div class="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl bg-slate-950/90 border border-slate-800/80 shadow-md whitespace-nowrap">
                     ${viewsBadge}
-                    <span class="text-slate-600 text-[10px]">➔</span>
+                    <span class="text-slate-600 font-bold text-[10px]">➔</span>
                     ${clicksBadge}
                     ${ctrBadge}
                   </div>
