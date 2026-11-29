@@ -122,7 +122,6 @@
 /01_Pagina_Inicial_Portal_Home.html / 301
 /02_Artigo_1_Elixir_7_Segundos.html /morning-routine/ 301
 /03_Artigo_2_Nagano_Completo_Com_Fotos.html /nagano-tonic-review/ 301
-/showcase /showcase/ 301
 
 # Legacy Articles Directory Redirects (301)
 /articles/02_Artigo_1_Elixir_7_Segundos.html /morning-routine/ 301
@@ -146,18 +145,14 @@
 /synaptigen-cognitive-clarity-report /synaptigen-memory-formula-report/ 301
 /metanail-complex-audit-report /metanail-complex-nail-fungus-report/ 301
 /nitric-boost-ultra-vitality-report /nitric-boost-ultra-erection-formula-report/ 301
-/editorial-standards /editorial-standards/ 301
 /editorial-standards.html /editorial-standards/ 301
 /editorial-policy /editorial-standards/ 301
 /editorial-policy/ /editorial-standards/ 301
 /editorial-policy.html /editorial-standards/ 301
 /editorial-policy/* /editorial-standards/ 301
-/authors /authors/ 301
 /author /authors/ 301
 /author/ /authors/ 301
 /author/* /authors/ 301
-/authors/sarah-lin /authors/sarah-lin/ 301
-/authors/marcus-vance-md /authors/marcus-vance-md/ 301
 /claire/teeth-reset /claire/oral-microbiome-teeth-reset/ 301
 
 # Legal Pages Legacy Redirects (301) directly to Canonical Trailing Slash
@@ -233,7 +228,6 @@
 /sleep/ /shop/evening-peace/ 301
 /evening-peace /shop/evening-peace/ 301
 /evening-peace/ /shop/evening-peace/ 301
-/shop/evening-peace /shop/evening-peace/ 301
 /shop/sleep /shop/evening-peace/ 301
 /go/sleep https://ko-fi.com/s/29926b474d 302
 /buy/sleep https://ko-fi.com/s/29926b474d 302

@@ -9,7 +9,6 @@ const REDIRECTS_301 = {
   "/01_Pagina_Inicial_Portal_Home.html": "/",
   "/02_Artigo_1_Elixir_7_Segundos.html": "/morning-routine/",
   "/03_Artigo_2_Nagano_Completo_Com_Fotos.html": "/nagano-tonic-review/",
-  "/showcase": "/showcase/",
   "/articles/02_Artigo_1_Elixir_7_Segundos.html": "/morning-routine/",
   "/articles/02_Artigo_1_Elixir_7_Segundos": "/morning-routine/",
   "/articles/03_Artigo_2_Nagano_Completo_Com_Fotos.html": "/nagano-tonic-review/",
@@ -29,14 +28,10 @@ const REDIRECTS_301 = {
   "/synaptigen-cognitive-clarity-report": "/synaptigen-memory-formula-report/",
   "/metanail-complex-audit-report": "/metanail-complex-nail-fungus-report/",
   "/nitric-boost-ultra-vitality-report": "/nitric-boost-ultra-erection-formula-report/",
-  "/editorial-standards": "/editorial-standards/",
   "/editorial-standards.html": "/editorial-standards/",
   "/editorial-policy": "/editorial-standards/",
   "/editorial-policy.html": "/editorial-standards/",
-  "/authors": "/authors/",
   "/author": "/authors/",
-  "/authors/sarah-lin": "/authors/sarah-lin/",
-  "/authors/marcus-vance-md": "/authors/marcus-vance-md/",
   "/claire/teeth-reset": "/claire/oral-microbiome-teeth-reset/",
   "/legal/privacy-policy.html": "/privacy/",
   "/legal/privacy-policy": "/privacy/",
@@ -73,7 +68,6 @@ const REDIRECTS_301 = {
   "/shop/creativity": "/shop/creativity-and-self-care/",
   "/sleep": "/shop/evening-peace/",
   "/evening-peace": "/shop/evening-peace/",
-  "/shop/evening-peace": "/shop/evening-peace/",
   "/shop/sleep": "/shop/evening-peace/",
   "/advanced-amino-formula-report": "/advanced-amino-review/",
   "/advanced-collagen-plus-report": "/advanced-collagen-review/",
@@ -281,6 +275,10 @@ export async function onRequest(context) {
   // 1. Check Permanent 301 Redirects (SEO Canonicals & Clean Architecture)
   if (REDIRECTS_301[path]) {
     const dest = REDIRECTS_301[path];
+    // Guard against infinite redirect loop if current URL already equals dest
+    if (url.pathname === dest || url.pathname.replace(/\/+$/, '') === dest.replace(/\/+$/, '')) {
+      return context.next();
+    }
     const targetUrl = dest.startsWith('http') ? dest : new URL(dest, url.origin).toString();
     return Response.redirect(targetUrl, 301);
   }
