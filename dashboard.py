@@ -2965,7 +2965,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             print(f"Erro em do_GET: {e}")
 
 def start_server():
-    server = ThreadingHTTPServer(('0.0.0.0', PORT), DashboardHandler)
+    server = ThreadingHTTPServer(('127.0.0.1', PORT), DashboardHandler)
     server.daemon_threads = True
     server.allow_reuse_address = True
     print("\n=======================================================")
