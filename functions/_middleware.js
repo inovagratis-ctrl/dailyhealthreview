@@ -2,6 +2,7 @@
 // Supports unlimited redirects with zero 100-rule limit bottlenecks
 
 const REDIRECTS_301 = {
+  "/sightcare-review": "/visiflora-review/",
   "/nervogen-review": "/nervogen-pro-review/",
   "/nervefresh-review": "/nerve-fresh-review/",
   "/authors/marcus-vance": "/authors/marcus-vance-md/",
@@ -149,6 +150,13 @@ const REDIRECTS_301 = {
 };
 
 const REDIRECTS_302 = {
+  "/go/advanced-joint": "https://www.advancedbionutritionals.com/DS24/Advanced-Joint/Beat-Joint-Pain-With-Cucumbers.htm#aff=eusimar72",
+  "/go/advanced-amino": "https://www.digistore24.com/redir/472629/eusimar72/",
+  "/go/advanced-collagen": "https://www.advancedbionutritionals.com/DS24/Collagen/This-Simple-10-Second-Kitchen-Test/HD.htm#aff=eusimar72",
+  "/go/advanced-memory": "https://www.digistore24.com/redir/599473/eusimar72/",
+  "/go/all-day-slimming-tea": "https://fed7803okemiewb5p6zakhpmdh.hop.clickbank.net",
+  "/go/nanodefense": "https://nanodefensepro24.com/text.php#aff=eusimar72",
+  "/go/sugar-defender": "https://1bb1cc1ek8qf8sbh84dll9uk5s.hop.clickbank.net",
   "/go/nervogen": "https://thenervogen.com/text.php?aff_id=52706&subid=dhr",
   "/go/nervogen-pro": "https://thenervogen.com/text.php?aff_id=52706&subid=dhr",
   "/go/nervogen-tsl": "https://thenervogen.com/text.php?aff_id=52706&subid=dhr",
