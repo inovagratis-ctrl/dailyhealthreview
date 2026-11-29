@@ -13,3 +13,6 @@ video_assets/
 __pycache__/
 *.pyc
 official_*.html
+
+.cloudflare_config.json
+dashboard.py.bak

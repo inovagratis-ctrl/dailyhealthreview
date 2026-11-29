@@ -43,13 +43,260 @@ def fetch_clickbank_orders():
     except Exception as ex:
         return {"success": False, "error": str(ex), "orders": [], "total_amount": 0.0, "total_count": 0}
 
+
+CLOUDFLARE_EMAIL = os.environ.get("CLOUDFLARE_EMAIL", "inovagratis@gmail.com")
+CLOUDFLARE_API_KEY = os.environ.get("CLOUDFLARE_API_KEY", "")
+CLOUDFLARE_ZONE_ID = os.environ.get("CLOUDFLARE_ZONE_ID", "ccb33dfd970c8907b88102f297aa179a")
+
+# Load fallback from local config file if not set in environment
+if not CLOUDFLARE_API_KEY:
+    try:
+        _cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cloudflare_config.json")
+        if os.path.exists(_cfg_path):
+            with open(_cfg_path, "r", encoding="utf-8") as _cf_f:
+                _cfg = json.load(_cf_f)
+                CLOUDFLARE_EMAIL = _cfg.get("email", CLOUDFLARE_EMAIL)
+                CLOUDFLARE_API_KEY = _cfg.get("api_key", CLOUDFLARE_API_KEY)
+                CLOUDFLARE_ZONE_ID = _cfg.get("zone_id", CLOUDFLARE_ZONE_ID)
+    except Exception:
+        pass
+
+_traffic_cache = {"timestamp": 0, "data": None}
+
+def fetch_cloudflare_traffic(hours=24, force=False):
+    global _traffic_cache
+    now_ts = time.time()
+    if not force and _traffic_cache["data"] and (now_ts - _traffic_cache["timestamp"] < 60):
+        return _traffic_cache["data"]
+
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc)
+    since = (now - timedelta(hours=hours)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    until = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+
+    query = """
+    query GetSiteTraffic($zoneTag: string, $since: string, $until: string) {
+      viewer {
+        zones(filter: {zoneTag: $zoneTag}) {
+          httpRequestsAdaptiveGroups(
+            filter: {
+              datetime_geq: $since,
+              datetime_leq: $until
+            },
+            limit: 1000,
+            orderBy: [count_DESC]
+          ) {
+            count
+            dimensions {
+              clientRequestPath
+              edgeResponseStatus
+            }
+          }
+        }
+      }
+    }
+    """
+
+    url = "https://api.cloudflare.com/client/v4/graphql"
+    headers = {
+        "X-Auth-Email": CLOUDFLARE_EMAIL,
+        "X-Auth-Key": CLOUDFLARE_API_KEY,
+        "Content-Type": "application/json"
+    }
+    body = {
+        "query": query,
+        "variables": {
+            "zoneTag": CLOUDFLARE_ZONE_ID,
+            "since": since,
+            "until": until
+        }
+    }
+
+    try:
+        req = urllib.request.Request(url, data=json.dumps(body).encode('utf-8'), headers=headers)
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            res = json.loads(resp.read().decode('utf-8'))
+            items = res.get('data', {}).get('viewer', {}).get('zones', [{}])[0].get('httpRequestsAdaptiveGroups', [])
+
+        path_counts = {}
+        for it in items:
+            p = it.get('dimensions', {}).get('clientRequestPath', '').strip().rstrip('/')
+            c = it.get('count', 0)
+            if p:
+                path_counts[p] = path_counts.get(p, 0) + c
+
+        go_clicks = {}
+        review_views = {}
+        total_go_clicks = 0
+        total_review_views = 0
+
+        for path, count in path_counts.items():
+            if any(path.endswith(ext) for ext in ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.woff', '.ico', '.css', '.js']):
+                continue
+            
+            if '/go/' in path:
+                slug = path.split('/go/')[-1].strip('/').lower()
+                go_clicks[slug] = go_clicks.get(slug, 0) + count
+                total_go_clicks += count
+            elif any(k in path for k in ['-review', '-report', '-guide', '/claire/', '/staging/', '-secret']):
+                review_views[path] = review_views.get(path, 0) + count
+                total_review_views += count
+
+        known_products = [
+            'fimavyn', 'audifort', 'nagano', 'lymphtonic', 'neurovera', 'neotonics', 
+            'sugar-defender', 'prodentim', 'slimmingtea', 'amino', 'cardioslim', 
+            'joint-support', 'collagen', 'spartamax', 'circo2', 'memory', 
+            'corevital', 'yusleep', 'primebiome', 'joint-eternal', 'prostavive', 
+            'javaburn', 'kerassentials', 'nanodefensepro', 'synaptigen', 'metanail', 
+            'jointgenesis', 'synevra', 'nitric-boost', 'livpure', 'dentabiome', 
+            'visiflora', 'glucotrust', 'phytomem', 'cleansesana', 'ketosana', 
+            'metabosana', 'lignesana', 'floravitasana', 'vigorsana', 'slimsana', 
+            'colestzen', 'livarix', 'boostaro', 'aquasculpt', 'nerve-fresh', 'femicore'
+        ]
+
+        products_data = {}
+        top_prod = {"slug": "None", "clicks": 0, "views": 0, "ctr": "0.0%"}
+
+        for slug in known_products:
+            clean_s = slug.replace('-', '').lower()
+            clicks = 0
+            for gs, gc in go_clicks.items():
+                if gs == slug or gs.replace('-', '') == clean_s:
+                    clicks += gc
+
+            views = 0
+            for rp, rv in review_views.items():
+                rp_lower = rp.lower()
+                if slug in rp_lower or (len(clean_s) > 4 and clean_s in rp_lower):
+                    views += rv
+
+            ctr_num = (clicks / views * 100) if views > 0 else 0.0
+            ctr_str = f"{ctr_num:.1f}%"
+
+            products_data[slug] = {
+                "views": views,
+                "clicks": clicks,
+                "ctr": ctr_str,
+                "ctr_num": ctr_num
+            }
+
+            if clicks > top_prod["clicks"]:
+                top_prod = {"slug": slug, "clicks": clicks, "views": views, "ctr": ctr_str}
+
+        overall_ctr_num = (total_go_clicks / total_review_views * 100) if total_review_views > 0 else 0.0
+
+        result = {
+            "success": True,
+            "period_hours": hours,
+            "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "total_presell_visits": total_review_views,
+            "total_offer_clicks": total_go_clicks,
+            "overall_ctr": f"{overall_ctr_num:.1f}%",
+            "top_product": top_prod,
+            "products": products_data
+        }
+
+        _traffic_cache["timestamp"] = now_ts
+        _traffic_cache["data"] = result
+        return result
+    except Exception as e:
+        return {
+            "success": False,
+            "error": str(e),
+            "total_presell_visits": 0,
+            "total_offer_clicks": 0,
+            "overall_ctr": "0.0%",
+            "top_product": {"slug": "-", "clicks": 0, "views": 0, "ctr": "0.0%"},
+            "products": {}
+        }
+
+
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daily Health Review | Live Sales & Affiliate Command Center (111 Ativos • 5 Armas)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com">
+    // Real-Time Cloudflare Traffic & Clicks Loader
+    async function loadTrafficData(force = false) {
+      const icon = document.getElementById('traffic-refresh-icon');
+      if (icon) icon.classList.add('fa-spin');
+      try {
+        const url = force ? '/api/traffic?nocache=' + Date.now() : '/api/traffic';
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('traffic-presell-visits').textContent = (data.total_presell_visits || 0).toLocaleString();
+          document.getElementById('traffic-offer-clicks').textContent = (data.total_offer_clicks || 0).toLocaleString();
+          document.getElementById('traffic-overall-ctr').textContent = data.overall_ctr || '0.0%';
+          
+          if (data.top_product && data.top_product.slug !== 'None') {
+            document.getElementById('traffic-top-product').textContent = data.top_product.slug.toUpperCase();
+            document.getElementById('traffic-top-product-sub').innerHTML = `<i class="fa-solid fa-fire text-amber-400"></i> ${data.top_product.clicks} cliques (${data.top_product.ctr} CTR)`;
+          }
+          
+          if (data.updated_at) {
+            document.getElementById('traffic-last-sync').innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Atualizado às ${data.updated_at.split(' ')[1]}`;
+          }
+
+          // Populate table rows with traffic badge
+          const rows = document.querySelectorAll('#tableBody tr');
+          rows.forEach(tr => {
+            const goLink = tr.querySelector('a[href*="/go/"]');
+            if (goLink) {
+              const href = goLink.getAttribute('href');
+              const parts = href.split('/go/');
+              if (parts.length > 1) {
+                const slug = parts[1].replace(/\/+$/, '').toLowerCase();
+                const pData = data.products[slug] || data.products[slug.replace('-', '')] || {views: 0, clicks: 0, ctr: '0.0%'};
+                
+                let trafficCell = tr.querySelector('.traffic-metric-cell');
+                if (!trafficCell) {
+                  trafficCell = document.createElement('td');
+                  trafficCell.className = 'p-3.5 text-center traffic-metric-cell font-mono text-xs bg-slate-950/40 border-x border-cyan-500/20';
+                  // Always insert right after the 2nd child (Produto Oficial) so column alignment is 100% rock-solid
+                  if (tr.children.length >= 2) {
+                    tr.insertBefore(trafficCell, tr.children[2]);
+                  } else {
+                    tr.appendChild(trafficCell);
+                  }
+                }
+                
+                const viewsBadge = pData.views > 0 
+                  ? `<span class="bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 px-2 py-0.5 rounded font-bold" title="${pData.views} visitas na presell"><i class="fa-regular fa-eye text-cyan-400"></i> ${pData.views}</span>` 
+                  : `<span class="text-slate-600">0</span>`;
+                  
+                const clicksBadge = pData.clicks > 0 
+                  ? `<span class="bg-amber-950/80 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded font-bold" title="${pData.clicks} cliques para a oferta"><i class="fa-solid fa-arrow-up-right-from-square text-amber-400"></i> ${pData.clicks}</span>` 
+                  : `<span class="text-slate-600">0</span>`;
+                  
+                const ctrBadge = pData.clicks > 0 
+                  ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5 rounded text-[10px] font-bold" title="Taxa de passagem Presell ➔ Oferta">${pData.ctr}</span>` 
+                  : '';
+                
+                trafficCell.innerHTML = `
+                  <div class="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    ${viewsBadge}
+                    <span class="text-slate-600 text-[10px]">➔</span>
+                    ${clicksBadge}
+                    ${ctrBadge}
+                  </div>
+                `;
+              }
+            }
+          });
+        }
+      } catch (e) {
+        console.error('Error loading traffic data:', e);
+      } finally {
+        if (icon) icon.classList.remove('fa-spin');
+      }
+    }
+
+    loadTrafficData();
+    setInterval(loadTrafficData, 60000);
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
@@ -176,6 +423,88 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
 
+    </div>
+
+    <!-- SEÇÃO DE TRÁFEGO REAL & CONVERSÃO DE CLIQUES (CLOUDFLARE EDGE) -->
+    <div class="card-glow rounded-2xl p-5 shadow-xl border border-cyan-500/40 bg-gradient-to-r from-slate-950 via-cyan-950/20 to-slate-950 my-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></span>
+            <h2 class="text-lg font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-chart-line text-cyan-400"></i> Painel de Tráfego Real &amp; Cliques nos Produtos
+            </h2>
+            <span class="text-[10px] bg-cyan-950 text-cyan-300 border border-cyan-500/50 px-2 py-0.5 rounded font-black tracking-wider uppercase">CLOUDFLARE EDGE 24H</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Contagem em tempo real de visitantes que leram as análises (Presells) vs cliques que avançaram para a oferta oficial (/go/).
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-400 font-mono" id="traffic-last-sync"><i class="fa-solid fa-clock text-cyan-400"></i> Sincronizando...</span>
+          <button onclick="loadTrafficData(true)" class="text-xs px-3.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition flex items-center gap-1.5 shadow-md shadow-cyan-900/40 cursor-pointer">
+            <i class="fa-solid fa-rotate" id="traffic-refresh-icon"></i> Atualizar Tráfego
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Box 1: Presell Views -->
+        <div class="bg-slate-900/90 border border-cyan-500/30 rounded-xl p-4 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">👁️ Visitas no Review</span>
+            <div class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+          </div>
+          <div class="text-3xl font-black text-white" id="traffic-presell-visits">--</div>
+          <div class="text-[11px] text-cyan-200/80 mt-1 flex items-center gap-1">
+            <i class="fa-solid fa-circle-check text-cyan-400"></i> Leitores únicos nas Presells
+          </div>
+        </div>
+
+        <!-- Box 2: Outbound Clicks -->
+        <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-4 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">🚀 Cliques para o Produto</span>
+            <div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+          </div>
+          <div class="text-3xl font-black text-amber-300" id="traffic-offer-clicks">--</div>
+          <div class="text-[11px] text-amber-200/80 mt-1 flex items-center gap-1">
+            <i class="fa-solid fa-mouse-pointer text-amber-400"></i> Cliques no botão /go/ (Destino Final)
+          </div>
+        </div>
+
+        <!-- Box 3: Overall CTR -->
+        <div class="bg-slate-900/90 border border-emerald-500/30 rounded-xl p-4 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">🎯 Taxa de Passagem (CTR)</span>
+            <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-percent"></i>
+            </div>
+          </div>
+          <div class="text-3xl font-black text-emerald-400" id="traffic-overall-ctr">--%</div>
+          <div class="text-[11px] text-emerald-200/80 mt-1 flex items-center gap-1">
+            <i class="fa-solid fa-bullseye text-emerald-400"></i> CTR Médio Review ➔ Oferta
+          </div>
+        </div>
+
+        <!-- Box 4: Top Product -->
+        <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl p-4 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300">🔥 Oferta Mais Clicada</span>
+            <div class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-fire"></i>
+            </div>
+          </div>
+          <div class="text-2xl font-black text-purple-300 truncate" id="traffic-top-product">--</div>
+          <div class="text-[11px] text-purple-200/80 mt-1 flex items-center gap-1" id="traffic-top-product-sub">
+            <i class="fa-solid fa-arrow-trend-up text-purple-400"></i> Aguardando dados...
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 5 Super-Affiliate Conversion Weapons Status Banner -->
@@ -501,14 +830,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 class="text-base font-black text-white flex items-center gap-2">
-            <i class="fa-solid fa-table-cells-large text-emerald-400"></i> Matriz Completa de 41 Produtos (Artigos Pre-Sell &amp; Showcases Oficiais)
+            <i class="fa-solid fa-table-cells-large text-emerald-400"></i> Matriz Completa de 47 Produtos (Artigos Pre-Sell &amp; Showcases Oficiais)
           </h2>
           <p class="text-xs text-slate-400">Clique para abrir e auditar qualquer artigo ou página de vendas oficial do seu portal</p>
         </div>
         
         <div class="flex flex-wrap items-center gap-2">
           <!-- Filter Buttons -->
-          <button onclick="filterTable('all')" id="btn-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow">Todos (41)</button>
+          <button onclick="filterTable('all')" id="btn-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow">Todos (47)</button>
           <button onclick="filterTable('whitelist')" id="btn-filter-wl" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-600 hover:text-white transition">⭐ VIP Whitelist (9)</button>
           <button onclick="filterTable('clickbank')" id="btn-filter-cb" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">ClickBank (24)</button>
           <button onclick="filterTable('digistore')" id="btn-filter-ds" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Digistore24 (13)</button>
@@ -528,6 +857,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <tr>
               <th class="p-3.5">#</th>
               <th class="p-3.5">Produto Oficial</th>
+              <th class="p-3.5 text-center text-cyan-300 bg-cyan-950/30 border-x border-cyan-500/20"><i class="fa-solid fa-chart-line text-cyan-400"></i> Cliques Reais (24h)</th>
               <th class="p-3.5">Plataforma</th>
               <th class="p-3.5">Nicho / Categoria</th>
               <th class="p-3.5">Comissão Estimada</th>
@@ -686,6 +1016,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   </button>
                 </div>
               </td>
+                          <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
             </tr>
 
             <!-- 5. Advanced Joint Support -->
@@ -2085,7 +2416,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
             <!-- 43. VigorSana -->
             <tr class="hover:bg-slate-800/50 transition product-row bg-blue-950/20" data-platform="digistore24" data-whitelist="true">
-              <td class="p-3.5 text-slate-500 font-mono">44</td>
+              <td class="p-3.5 text-slate-500 font-mono">43</td>
               <td class="p-3.5 font-bold text-white flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse"></span> VigorSana™ <span class="bg-blue-500/20 text-blue-300 border border-blue-500/40 text-[9px] font-bold px-1.5 py-0.5 rounded ml-1">SANASOCIALS NOVO</span>
               </td>
@@ -2147,6 +2478,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   </a>
                 </div>
               </td>
+                          <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
             </tr>
 
             <!-- 45. Quietum Plus -->
@@ -2181,6 +2513,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   </button>
                 </div>
               </td>
+                          <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
             </tr>
 
             <!-- 46. ZenCortex -->
@@ -2215,6 +2548,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   </button>
                 </div>
               </td>
+                          <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
             </tr>
 
             <!-- 47. NervoGen Pro -->
@@ -2249,6 +2583,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   </button>
                 </div>
               </td>
+                          <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
             </tr>
 
           </tbody>
@@ -2440,6 +2775,85 @@ Todas as 5 armas de conversão estão 100% ativas em todos os produtos.`);
       refreshData();
       triggerAudit();
     };
+  
+    // Real-Time Cloudflare Traffic & Clicks Loader
+    async function loadTrafficData(force = false) {
+      const icon = document.getElementById('traffic-refresh-icon');
+      if (icon) icon.classList.add('fa-spin');
+      try {
+        const url = force ? '/api/traffic?nocache=' + Date.now() : '/api/traffic';
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.success) {
+          document.getElementById('traffic-presell-visits').textContent = (data.total_presell_visits || 0).toLocaleString();
+          document.getElementById('traffic-offer-clicks').textContent = (data.total_offer_clicks || 0).toLocaleString();
+          document.getElementById('traffic-overall-ctr').textContent = data.overall_ctr || '0.0%';
+          
+          if (data.top_product && data.top_product.slug !== 'None') {
+            document.getElementById('traffic-top-product').textContent = data.top_product.slug.toUpperCase();
+            document.getElementById('traffic-top-product-sub').innerHTML = `<i class="fa-solid fa-fire text-amber-400"></i> ${data.top_product.clicks} cliques (${data.top_product.ctr} CTR)`;
+          }
+          
+          if (data.updated_at) {
+            document.getElementById('traffic-last-sync').innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Atualizado às ${data.updated_at.split(' ')[1]}`;
+          }
+
+          // Populate table rows with traffic badge
+          const rows = document.querySelectorAll('#tableBody tr');
+          rows.forEach(tr => {
+            const goLink = tr.querySelector('a[href*="/go/"]');
+            if (goLink) {
+              const href = goLink.getAttribute('href');
+              const parts = href.split('/go/');
+              if (parts.length > 1) {
+                const slug = parts[1].replace(/\/+$/, '').toLowerCase();
+                const pData = data.products[slug] || data.products[slug.replace('-', '')] || {views: 0, clicks: 0, ctr: '0.0%'};
+                
+                let trafficCell = tr.querySelector('.traffic-metric-cell');
+                if (!trafficCell) {
+                  trafficCell = document.createElement('td');
+                  trafficCell.className = 'p-3.5 text-center traffic-metric-cell font-mono text-xs bg-slate-950/40 border-x border-cyan-500/20';
+                  // Always insert right after the 2nd child (Produto Oficial) so column alignment is 100% rock-solid
+                  if (tr.children.length >= 2) {
+                    tr.insertBefore(trafficCell, tr.children[2]);
+                  } else {
+                    tr.appendChild(trafficCell);
+                  }
+                }
+                
+                const viewsBadge = pData.views > 0 
+                  ? `<span class="bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 px-2 py-0.5 rounded font-bold" title="${pData.views} visitas na presell"><i class="fa-regular fa-eye text-cyan-400"></i> ${pData.views}</span>` 
+                  : `<span class="text-slate-600">0</span>`;
+                  
+                const clicksBadge = pData.clicks > 0 
+                  ? `<span class="bg-amber-950/80 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded font-bold" title="${pData.clicks} cliques para a oferta"><i class="fa-solid fa-arrow-up-right-from-square text-amber-400"></i> ${pData.clicks}</span>` 
+                  : `<span class="text-slate-600">0</span>`;
+                  
+                const ctrBadge = pData.clicks > 0 
+                  ? `<span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5 rounded text-[10px] font-bold" title="Taxa de passagem Presell ➔ Oferta">${pData.ctr}</span>` 
+                  : '';
+                
+                trafficCell.innerHTML = `
+                  <div class="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    ${viewsBadge}
+                    <span class="text-slate-600 text-[10px]">➔</span>
+                    ${clicksBadge}
+                    ${ctrBadge}
+                  </div>
+                `;
+              }
+            }
+          });
+        }
+      } catch (e) {
+        console.error('Error loading traffic data:', e);
+      } finally {
+        if (icon) icon.classList.remove('fa-spin');
+      }
+    }
+
+    loadTrafficData();
+    setInterval(loadTrafficData, 60000);
   </script>
 
 </body>
@@ -2449,47 +2863,66 @@ Todas as 5 armas de conversão estão 100% ativas em todos os produtos.`);
 class DashboardHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         try:
-            if self.path == "/api/orders":
+            if self.path.startswith("/api/traffic"):
+                force = "nocache" in self.path
+                traffic = fetch_cloudflare_traffic(force=force)
+                payload = json.dumps(traffic, ensure_ascii=False).encode("utf-8")
                 self.send_response(200)
-                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(payload)))
                 self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()
+                self.wfile.write(payload)
+            elif self.path == "/api/orders":
                 data = fetch_clickbank_orders()
-                self.wfile.write(json.dumps(data).encode("utf-8"))
-            elif self.path == "/api/status":
+                payload = json.dumps(data).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
                 self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()
-                self.wfile.write(json.dumps({
+                self.wfile.write(payload)
+            elif self.path == "/api/status":
+                data = {
                     "status": "ONLINE",
                     "port": PORT,
-                    "products_count": 43,
-                    "showcases_count": 43,
-                    "reviews_count": 43,
+                    "products_count": 47,
+                    "showcases_count": 47,
+                    "reviews_count": 46,
                     "advertorials_count": 36,
                     "total_assets": 122,
                     "weapons_status": "5_WEAPONS_ACTIVE",
                     "nickname": ACCOUNT_NICKNAME
-                }).encode("utf-8"))
-            elif self.path == "/api/audit":
+                }
+                payload = json.dumps(data).encode("utf-8")
                 self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
                 self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()
+                self.wfile.write(payload)
+            elif self.path == "/api/audit":
                 try:
                     import importlib
                     import audit_healthcheck
                     importlib.reload(audit_healthcheck)
                     diag = audit_healthcheck.run_diagnostic()
-                    self.wfile.write(json.dumps(diag, ensure_ascii=False).encode("utf-8"))
+                    payload = json.dumps(diag, ensure_ascii=False).encode("utf-8")
                 except Exception as ex:
-                    self.wfile.write(json.dumps({"error": str(ex)}).encode("utf-8"))
+                    payload = json.dumps({"error": str(ex)}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(payload)))
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.wfile.write(payload)
             else:
+                payload = HTML_TEMPLATE.encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(payload)))
                 self.end_headers()
-                self.wfile.write(HTML_TEMPLATE.encode("utf-8"))
+                self.wfile.write(payload)
         except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError):
             pass
         except Exception as e:
