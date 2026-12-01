@@ -96,10 +96,10 @@
     "url": "https://dailyhealthreviewus.com/claire"
   },
   "prepTime": "PT5M",
-  "cookTime": "PT10M",
-  "totalTime": "PT15M",
-  "recipeYield": "2 to 4 servings",
-  "recipeCategory": "Wellness & Cellular Nutrition",
+  "cookTime": "PT30M",
+  "totalTime": "PT35M",
+  "recipeYield": "12 bites",
+  "recipeCategory": "Anti-Aging Keto Sweets",
   "recipeCuisine": "American Healthy",
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -237,7 +237,7 @@
           
           <!-- Category Tag -->
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#6E7B8B] block">
-            Breakfast &amp; Baking
+            Anti-Aging Keto Sweets
           </span>
 
           <!-- Main Hero Title -->
@@ -414,7 +414,7 @@
             <button onclick="adjustServings(-1)" aria-label="Decrease Servings" class="w-6 h-6 rounded flex items-center justify-center bg-white hover:bg-stone-100 text-stone-800 font-bold border border-stone-200 shadow-xs transition">
               &minus;
             </button>
-            <span id="servings-count" class="w-5 text-center font-bold text-stone-900 text-sm">6</span>
+            <span id="servings-count" class="w-5 text-center font-bold text-stone-900 text-sm">12</span>
             <button onclick="adjustServings(1)" aria-label="Increase Servings" class="w-6 h-6 rounded flex items-center justify-center bg-white hover:bg-stone-100 text-stone-800 font-bold border border-stone-200 shadow-xs transition">
               &#43;
             </button>
@@ -707,8 +707,8 @@
           <div class="relative inline-block">
             <!-- KetoSana Clean Bottle -->
             <img 
-              src="/claire/flourless-blueberry-cake/images/neotonics_bottle.png" 
-              alt="KetoSana daily gut-skin chewable" 
+              src="/claire/dark-chocolate-keto-bites/images/ketosana_bottle.png" 
+              alt="KetoSana liquid metabolic drops" 
               class="w-32 sm:w-40 h-auto object-contain mx-auto drop-shadow-md transform hover:scale-105 transition duration-300"
             >
             <!-- Claire Verified Badge Overlay -->
@@ -959,10 +959,10 @@
     <div class="border-y border-stone-200 py-4 my-8 flex items-center justify-between no-print">
       <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Share This Recipe:</span>
       <div class="flex items-center gap-5 text-stone-600 text-sm">
-        <a href="https://pinterest.com/pin/create/button/?url=https://dailyhealthreviewus.com/claire/flourless-blueberry-cake" target="_blank" class="hover:text-red-600 transition flex items-center gap-1.5 font-semibold text-xs">
+        <a href="https://pinterest.com/pin/create/button/?url=https://dailyhealthreviewus.com/claire/dark-chocolate-keto-bites/" target="_blank" class="hover:text-red-600 transition flex items-center gap-1.5 font-semibold text-xs">
           <i class="fa-brands fa-pinterest text-base text-red-600"></i> Pin
         </a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=https://dailyhealthreviewus.com/claire/flourless-blueberry-cake" target="_blank" class="hover:text-blue-600 transition flex items-center gap-1.5 font-semibold text-xs">
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://dailyhealthreviewus.com/claire/dark-chocolate-keto-bites/" target="_blank" class="hover:text-blue-600 transition flex items-center gap-1.5 font-semibold text-xs">
           <i class="fa-brands fa-facebook text-base text-blue-600"></i> Share
         </a>
       </div>
@@ -1018,48 +1018,21 @@
   <!-- 8. INTERACTIVE JAVASCRIPT FOR SERVINGS & BOOKMARK        -->
   <!-- ======================================================== -->
   <script>
-    let currentServings = 6;
-    const baseIngredients = [
-      { prefix: "Ripe bananas (about ", qty: 3, unit: " medium)" },
-      { prefix: "Eggs (", qty: 3, unit: " large)" },
-      { prefix: "Greek yogurt (", qty: 0.5, unit: " cup)" },
-      { prefix: "Honey (", qty: 0.333, unit: " cup)" },
-      { prefix: "Fresh blueberries (", qty: 1.5, unit: " cups)" }
-    ];
+    let currentServings = 12;
 
     function adjustServings(delta) {
       const newServings = currentServings + delta;
-      if (newServings < 1 || newServings > 24) return;
+      if (newServings < 2 || newServings > 48) return;
       currentServings = newServings;
 
       document.getElementById('servings-count').innerText = currentServings;
-      document.getElementById('hero-yield-text').innerText = currentServings + " servings";
+      document.getElementById('hero-yield-text').innerText = currentServings + " bites";
 
-      const factor = currentServings / 6;
-
-      // Update Bananas
-      const bananas = Math.round(3 * factor * 10) / 10;
-      const bananaGrams = Math.round(350 * factor);
-      document.getElementById('ing-qty-1').innerText = `Ripe bananas (${bananas} medium, ~${bananaGrams}g, peeled)`;
-
-      // Update Eggs
-      const eggs = Math.round(3 * factor);
-      document.getElementById('ing-qty-2').innerText = `Eggs (${eggs} large, pasture-raised)`;
-
-      // Update Yogurt
-      const yogurt = formatFraction(0.5 * factor);
-      const yogurtGrams = Math.round(120 * factor);
-      document.getElementById('ing-qty-3').innerText = `Plain Greek yogurt (${yogurt} cup / ${yogurtGrams}g)`;
-
-      // Update Blueberries
-      const berries = formatFraction(1.5 * factor);
-      const berriesGrams = Math.round(225 * factor);
-      document.getElementById('ing-qty-4').innerText = `Fresh blueberries (${berries} cups / ${berriesGrams}g)`;
-
-      // Update Optional Honey
-      const honeyTbsp = formatFraction(1 * factor);
-      const honeyMl = Math.round(15 * factor);
-      document.getElementById('ing-qty-5').innerText = `Optional: Raw honey or maple syrup (${honeyTbsp} tbsp / ${honeyMl}ml for extra sweetness)`;
+      const factor = currentServings / 12;
+      document.getElementById('ing-qty-1').innerText = `Raw dark chocolate chips or 100% cacao paste (${formatFraction(1 * factor)} cup / ${Math.round(175 * factor)}g)`;
+      document.getElementById('ing-qty-2').innerText = `Virgin coconut oil or grass-fed ghee (${formatFraction(0.5 * factor)} cup / ${Math.round(120 * factor)}ml)`;
+      document.getElementById('ing-qty-3').innerText = `Creamy natural almond butter or tahini (${formatFraction(0.25 * factor)} cup / ${Math.round(60 * factor)}ml)`;
+      document.getElementById('ing-qty-4').innerText = `Finishing touch: Flaky Maldon sea salt (${formatFraction(0.5 * factor)} tsp to sprinkle on top)`;
     }
 
     function formatFraction(val) {

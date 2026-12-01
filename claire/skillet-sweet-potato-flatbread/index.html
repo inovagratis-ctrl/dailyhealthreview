@@ -95,11 +95,11 @@
     "name": "Claire Evans",
     "url": "https://dailyhealthreviewus.com/claire"
   },
-  "prepTime": "PT5M",
-  "cookTime": "PT10M",
-  "totalTime": "PT15M",
-  "recipeYield": "2 to 4 servings",
-  "recipeCategory": "Wellness & Cellular Nutrition",
+  "prepTime": "PT10M",
+  "cookTime": "PT8M",
+  "totalTime": "PT18M",
+  "recipeYield": "4 flatbreads",
+  "recipeCategory": "Gut Health & Grain-Free Breads",
   "recipeCuisine": "American Healthy",
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -237,7 +237,7 @@
           
           <!-- Category Tag -->
           <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#6E7B8B] block">
-            Breakfast &amp; Baking
+            Gut Health &amp; Grain-Free Breads
           </span>
 
           <!-- Main Hero Title -->
@@ -414,7 +414,7 @@
             <button onclick="adjustServings(-1)" aria-label="Decrease Servings" class="w-6 h-6 rounded flex items-center justify-center bg-white hover:bg-stone-100 text-stone-800 font-bold border border-stone-200 shadow-xs transition">
               &minus;
             </button>
-            <span id="servings-count" class="w-5 text-center font-bold text-stone-900 text-sm">6</span>
+            <span id="servings-count" class="w-5 text-center font-bold text-stone-900 text-sm">4</span>
             <button onclick="adjustServings(1)" aria-label="Increase Servings" class="w-6 h-6 rounded flex items-center justify-center bg-white hover:bg-stone-100 text-stone-800 font-bold border border-stone-200 shadow-xs transition">
               &#43;
             </button>
@@ -971,10 +971,10 @@
     <div class="border-y border-stone-200 py-4 my-8 flex items-center justify-between no-print">
       <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Share This Recipe:</span>
       <div class="flex items-center gap-5 text-stone-600 text-sm">
-        <a href="https://pinterest.com/pin/create/button/?url=https://dailyhealthreviewus.com/claire/flourless-blueberry-cake" target="_blank" class="hover:text-red-600 transition flex items-center gap-1.5 font-semibold text-xs">
+        <a href="https://pinterest.com/pin/create/button/?url=https://dailyhealthreviewus.com/claire/skillet-sweet-potato-flatbread/" target="_blank" class="hover:text-red-600 transition flex items-center gap-1.5 font-semibold text-xs">
           <i class="fa-brands fa-pinterest text-base text-red-600"></i> Pin
         </a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=https://dailyhealthreviewus.com/claire/flourless-blueberry-cake" target="_blank" class="hover:text-blue-600 transition flex items-center gap-1.5 font-semibold text-xs">
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://dailyhealthreviewus.com/claire/skillet-sweet-potato-flatbread/" target="_blank" class="hover:text-blue-600 transition flex items-center gap-1.5 font-semibold text-xs">
           <i class="fa-brands fa-facebook text-base text-blue-600"></i> Share
         </a>
       </div>
@@ -1030,14 +1030,7 @@
   <!-- 8. INTERACTIVE JAVASCRIPT FOR SERVINGS & BOOKMARK        -->
   <!-- ======================================================== -->
   <script>
-    let currentServings = 6;
-    const baseIngredients = [
-      { prefix: "Ripe bananas (about ", qty: 3, unit: " medium)" },
-      { prefix: "Eggs (", qty: 3, unit: " large)" },
-      { prefix: "Greek yogurt (", qty: 0.5, unit: " cup)" },
-      { prefix: "Honey (", qty: 0.333, unit: " cup)" },
-      { prefix: "Fresh blueberries (", qty: 1.5, unit: " cups)" }
-    ];
+    let currentServings = 4;
 
     function adjustServings(delta) {
       const newServings = currentServings + delta;
@@ -1045,33 +1038,13 @@
       currentServings = newServings;
 
       document.getElementById('servings-count').innerText = currentServings;
-      document.getElementById('hero-yield-text').innerText = currentServings + " servings";
+      document.getElementById('hero-yield-text').innerText = currentServings + (currentServings === 1 ? " flatbread" : " flatbreads");
 
-      const factor = currentServings / 6;
-
-      // Update Bananas
-      const bananas = Math.round(3 * factor * 10) / 10;
-      const bananaGrams = Math.round(350 * factor);
-      document.getElementById('ing-qty-1').innerText = `Ripe bananas (${bananas} medium, ~${bananaGrams}g, peeled)`;
-
-      // Update Eggs
-      const eggs = Math.round(3 * factor);
-      document.getElementById('ing-qty-2').innerText = `Eggs (${eggs} large, pasture-raised)`;
-
-      // Update Yogurt
-      const yogurt = formatFraction(0.5 * factor);
-      const yogurtGrams = Math.round(120 * factor);
-      document.getElementById('ing-qty-3').innerText = `Plain Greek yogurt (${yogurt} cup / ${yogurtGrams}g)`;
-
-      // Update Blueberries
-      const berries = formatFraction(1.5 * factor);
-      const berriesGrams = Math.round(225 * factor);
-      document.getElementById('ing-qty-4').innerText = `Fresh blueberries (${berries} cups / ${berriesGrams}g)`;
-
-      // Update Optional Honey
-      const honeyTbsp = formatFraction(1 * factor);
-      const honeyMl = Math.round(15 * factor);
-      document.getElementById('ing-qty-5').innerText = `Optional: Raw honey or maple syrup (${honeyTbsp} tbsp / ${honeyMl}ml for extra sweetness)`;
+      const factor = currentServings / 4;
+      document.getElementById('ing-qty-1').innerText = `Mashed roasted sweet potato (${formatFraction(1 * factor)} cup / ${Math.round(220 * factor)}g, fork-tender & smooth)`;
+      document.getElementById('ing-qty-2').innerText = `Arrowroot starch or tapioca flour (${formatFraction(1 * factor)} cup / ${Math.round(120 * factor)}g + ${formatFraction(2 * factor)} tbsp for rolling)`;
+      document.getElementById('ing-qty-3').innerText = `Fine sea salt & extra virgin olive oil (${formatFraction(0.5 * factor)} tsp salt + ${formatFraction(1 * factor)} tbsp oil for brushing)`;
+      document.getElementById('ing-qty-4').innerText = `Optional garnish: Chopped fresh rosemary or flaky sea salt on top`;
     }
 
     function formatFraction(val) {
