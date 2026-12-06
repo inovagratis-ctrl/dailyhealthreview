@@ -1,14 +1,14 @@
 ===========================================================================
 RELATÓRIO PERIÓDICO DE INTEGRIDADE DE LINKS & COMISSÕES
-Data e Hora: 2026-11-28 23:53:55
+Data e Hora: 2026-12-06 09:17:50
 ===========================================================================
 Total de Produtos Auditados : 46
-Showcases 100% Online       : 37 / 46
+Showcases 100% Online       : 36 / 46
 Editoriais 100% Online      : 46 / 46
 Story Advertorials (Arma 5) : 4 / 46
 Rotas 302 Ativas            : 46 / 46
 Links com Rastreamento Ativo: 46 / 46
-Total de Alertas / Pendências: 51
+Total de Alertas / Pendências: 52
 ===========================================================================
 
 PENDÊNCIAS DETECTADAS:
@@ -25,6 +25,7 @@ PENDÊNCIAS DETECTADAS:
  [!] Story Advertorial ausente: KetoSana\u00ae US Liquid Drops (ketosana-metabolic-drops-secret)
  [!] Story Advertorial ausente: Cardio Slim Tea\u2122 (cardioslim-tea-cardio-secret)
  [!] Story Advertorial ausente: Sugar Defender\u00ae (sugar-defender-glucose-secret)
+ [!] Showcase ausente: CleanseSana\u00ae Colon Cleanse em showcase/cleansesana-gut-reboot/index.html
  [!] Story Advertorial ausente: CleanseSana\u00ae Colon Cleanse (cleansesana-colon-waste-secret)
  [!] Story Advertorial ausente: Advanced Amino Formula\u2122 (advanced-amino-cellular-secret)
  [!] Story Advertorial ausente: Advanced Collagen PLUS\u2122 (advanced-collagen-firmness-secret)
@@ -79,7 +80,7 @@ DETALHAMENTO DOS 36 PRODUTOS:
 10  | KetoSana\u00ae US Liquid  | OK       | OK        | OK       | /go/ketosana
 11  | Cardio Slim Tea\u2122     | OK       | OK        | OK       | /go/cardioslim
 12  | Sugar Defender\u00ae      | OK       | OK        | OK       | /go/sugardefender
-13  | CleanseSana\u00ae Colon C | OK       | OK        | OK       | /go/cleansesana
+13  | CleanseSana\u00ae Colon C | FALHA    | OK        | OK       | /go/cleansesana
 14  | Advanced Amino Formula\u2 | OK       | OK        | OK       | /go/amino
 15  | Advanced Collagen PLUS\u2 | OK       | OK        | OK       | /go/collagen
 16  | Advanced Memory Formula\u | OK       | OK        | OK       | /go/memory

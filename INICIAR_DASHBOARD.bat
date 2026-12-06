@@ -13,7 +13,7 @@ if %errorlevel% == 0 (
     echo [OK] O servidor ja esta rodando na porta 8080!
 ) else (
     echo Iniciando o servidor Python na porta 8080...
-    start /b py -3.12 dashboard.py
+    start /b "" python dashboard.py
     timeout /t 2 /nobreak >nul
 )
 

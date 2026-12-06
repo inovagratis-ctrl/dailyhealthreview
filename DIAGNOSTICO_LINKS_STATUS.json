@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-11-28 23:53:55",
+  "timestamp": "2026-12-06 09:17:50",
   "total_products": 46,
-  "showcases_ok": 37,
+  "showcases_ok": 36,
   "editorials_ok": 46,
   "advertorials_ok": 4,
   "redirects_ok": 46,
@@ -20,6 +20,7 @@
     "Story Advertorial ausente: KetoSana\\u00ae US Liquid Drops (ketosana-metabolic-drops-secret)",
     "Story Advertorial ausente: Cardio Slim Tea\\u2122 (cardioslim-tea-cardio-secret)",
     "Story Advertorial ausente: Sugar Defender\\u00ae (sugar-defender-glucose-secret)",
+    "Showcase ausente: CleanseSana\\u00ae Colon Cleanse em showcase/cleansesana-gut-reboot/index.html",
     "Story Advertorial ausente: CleanseSana\\u00ae Colon Cleanse (cleansesana-colon-waste-secret)",
     "Story Advertorial ausente: Advanced Amino Formula\\u2122 (advanced-amino-cellular-secret)",
     "Story Advertorial ausente: Advanced Collagen PLUS\\u2122 (advanced-collagen-firmness-secret)",
@@ -63,7 +64,7 @@
     {
       "id": "synogut",
       "title": "SynoGut™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": true,
@@ -75,7 +76,7 @@
     {
       "id": "nervecalm",
       "title": "NerveCalm™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": true,
@@ -87,7 +88,7 @@
     {
       "id": "colestzen",
       "title": "ColestZen™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": true,
@@ -99,7 +100,7 @@
     {
       "id": "vigorsana",
       "title": "VigorSana™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -111,7 +112,7 @@
     {
       "id": "livarix",
       "title": "Livarix™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": true,
@@ -123,7 +124,7 @@
     {
       "id": "nagano",
       "title": "Nagano Lean Body Tonic\\u2122",
-      "price": "From $39/tub",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -135,7 +136,7 @@
     {
       "id": "advanced-joint",
       "title": "Advanced Joint Support\\u2122",
-      "price": "From $41.50/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -147,7 +148,7 @@
     {
       "id": "prodentim",
       "title": "ProDentim\\u00ae Oral Health",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -159,7 +160,7 @@
     {
       "id": "corevital",
       "title": "CoreVital Burn\\u2122",
-      "price": "$39.98/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -171,7 +172,7 @@
     {
       "id": "ketosana",
       "title": "KetoSana\\u00ae US Liquid Drops",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -183,7 +184,7 @@
     {
       "id": "cardioslim",
       "title": "Cardio Slim Tea\\u2122",
-      "price": "From $49/pouch",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -195,7 +196,7 @@
     {
       "id": "sugar-defender",
       "title": "Sugar Defender\\u00ae",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -207,8 +208,8 @@
     {
       "id": "cleansesana",
       "title": "CleanseSana\\u00ae Colon Cleanse",
-      "price": "From $49/bottle",
-      "showcase_ok": true,
+      "price": "Editorial Audit Ready",
+      "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": false,
       "secret_slug": "cleansesana-colon-waste-secret",
@@ -219,7 +220,7 @@
     {
       "id": "advanced-amino",
       "title": "Advanced Amino Formula\\u2122",
-      "price": "From $41.50/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -231,7 +232,7 @@
     {
       "id": "collagen",
       "title": "Advanced Collagen PLUS\\u2122",
-      "price": "From $41.50/pouch",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -243,7 +244,7 @@
     {
       "id": "memory",
       "title": "Advanced Memory Formula\\u2122",
-      "price": "From $41.50/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -255,7 +256,7 @@
     {
       "id": "circo2",
       "title": "CirCO2\\u00ae Nitric Oxide",
-      "price": "From $41.50/box",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -267,7 +268,7 @@
     {
       "id": "audifort",
       "title": "Audifort\\u2122 Ear Support",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -279,7 +280,7 @@
     {
       "id": "femicore",
       "title": "FemiCore\\u2122 Pelvic Health",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -291,7 +292,7 @@
     {
       "id": "neotonics",
       "title": "Neotonics\\u00ae Gut & Skin",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -303,7 +304,7 @@
     {
       "id": "lymphtonic",
       "title": "LymphTonic\\u2122 Drainage",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -315,7 +316,7 @@
     {
       "id": "visiflora",
       "title": "VisiFlora\\u00ae Eye & Vision",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -327,7 +328,7 @@
     {
       "id": "neurovera",
       "title": "NeuroVera\\u2122 Nerve Health",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -339,7 +340,7 @@
     {
       "id": "phytomem",
       "title": "PhytoMem\\u2122 Cognition",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -351,7 +352,7 @@
     {
       "id": "joint-eternal",
       "title": "Joint Eternal\\u2122",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -363,7 +364,7 @@
     {
       "id": "prostavive",
       "title": "ProstaVive\\u2122 Men's Health",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -375,7 +376,7 @@
     {
       "id": "slimming-tea",
       "title": "All Day Slimming Tea\\u00ae",
-      "price": "From $49/pouch",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -387,7 +388,7 @@
     {
       "id": "spartamax",
       "title": "SpartaMax\\u2122 Male Vitality",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -399,7 +400,7 @@
     {
       "id": "fimavyn",
       "title": "Fimavyn\\u2122 Metabolic Drops",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -411,7 +412,7 @@
     {
       "id": "glucotrust",
       "title": "GlucoTrust\\u2122 Glucose Support",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -423,7 +424,7 @@
     {
       "id": "javaburn",
       "title": "Java Burn\\u2122 Coffee Booster",
-      "price": "From $39/pouch",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -435,7 +436,7 @@
     {
       "id": "kerassentials",
       "title": "Kerassentials® Nail & Skin Oil",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -447,7 +448,7 @@
     {
       "id": "nanodefense",
       "title": "NanoDefense Pro™ Nanotech Drops",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -459,7 +460,7 @@
     {
       "id": "synaptigen",
       "title": "Synaptigen™ Cognitive Clarity",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -471,7 +472,7 @@
     {
       "id": "metanail",
       "title": "Metanail Complex™ 20-in-1",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -483,7 +484,7 @@
     {
       "id": "jointgenesis",
       "title": "BioDynamix Joint Genesis™",
-      "price": "From $39/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -495,7 +496,7 @@
     {
       "id": "synevra",
       "title": "Synevra Lift & Lock System",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -507,7 +508,7 @@
     {
       "id": "nitricboost",
       "title": "Nitric Boost Ultra™",
-      "price": "From $49/jar",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -519,7 +520,7 @@
     {
       "id": "livpure",
       "title": "Liv Pure™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -531,7 +532,7 @@
     {
       "id": "dentabiome",
       "title": "DentaBiome™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -543,7 +544,7 @@
     {
       "id": "yusleep",
       "title": "Yu Sleep™ Deep Rest",
-      "price": "From $39/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -555,7 +556,7 @@
     {
       "id": "primebiome",
       "title": "PrimeBiome™ Gut & Skin",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": true,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -567,7 +568,7 @@
     {
       "id": "nervefresh",
       "title": "Nerve Fresh™",
-      "price": "From $39/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -579,7 +580,7 @@
     {
       "id": "quietumplus",
       "title": "Quietum Plus™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -591,7 +592,7 @@
     {
       "id": "zencortex",
       "title": "ZenCortex™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": false,
@@ -603,7 +604,7 @@
     {
       "id": "nervogen",
       "title": "NervoGen Pro™",
-      "price": "From $49/bottle",
+      "price": "Editorial Audit Ready",
       "showcase_ok": false,
       "editorial_ok": true,
       "advertorial_ok": false,

@@ -16,3 +16,4 @@ official_*.html
 
 .cloudflare_config.json
 dashboard.py.bak
+scratch/delivery_secret.txt

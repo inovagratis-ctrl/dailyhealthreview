@@ -46,22 +46,24 @@ def fetch_clickbank_orders():
 
 
 CLOUDFLARE_EMAIL = os.environ.get("CLOUDFLARE_EMAIL", "inovagratis@gmail.com")
-CLOUDFLARE_API_KEY = os.environ.get("CLOUDFLARE_API_KEY", "")
+CLOUDFLARE_API_KEY = ""
 CLOUDFLARE_ZONE_ID = os.environ.get("CLOUDFLARE_ZONE_ID", "ccb33dfd970c8907b88102f297aa179a")
 
-if not CLOUDFLARE_API_KEY:
-    try:
-        _cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cloudflare_config.json")
-        if os.path.exists(_cfg_path):
-            with open(_cfg_path, "r", encoding="utf-8") as _cf_f:
-                _cfg = json.load(_cf_f)
-                CLOUDFLARE_EMAIL = _cfg.get("email", CLOUDFLARE_EMAIL)
-                CLOUDFLARE_API_KEY = _cfg.get("api_key", CLOUDFLARE_API_KEY)
-                CLOUDFLARE_ZONE_ID = _cfg.get("zone_id", CLOUDFLARE_ZONE_ID)
-    except Exception:
-        pass
+try:
+    _cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".cloudflare_config.json")
+    if os.path.exists(_cfg_path):
+        with open(_cfg_path, "r", encoding="utf-8") as _cf_f:
+            _cfg = json.load(_cf_f)
+            CLOUDFLARE_EMAIL = _cfg.get("email", CLOUDFLARE_EMAIL)
+            CLOUDFLARE_API_KEY = _cfg.get("api_key", "") or CLOUDFLARE_API_KEY
+            CLOUDFLARE_ZONE_ID = _cfg.get("zone_id", CLOUDFLARE_ZONE_ID)
+except Exception:
+    pass
 
-# Full catalog of 47 products mapped with their specific review and outgoing links
+if not CLOUDFLARE_API_KEY:
+    CLOUDFLARE_API_KEY = os.environ.get("CLOUDFLARE_API_KEY", "")
+
+# Full catalog of 51 products mapped with their specific review and outgoing links
 PRODUCT_CATALOG = [
     {"num": "01", "name": "FIMAVYN™", "slug": "fimavyn", "links": ["/fimavyn-metabolic-activation-report", "/fimavyn-metabolic-drops-secret", "/showcase/fimavyn"]},
     {"num": "02", "name": "CoreVital Burn™", "slug": "corevital", "links": ["/staging/corevital-burn", "/corevital-burn-review", "/corevital-berberine-burn-secret", "/showcase/corevital"]},
@@ -109,7 +111,11 @@ PRODUCT_CATALOG = [
     {"num": "44", "name": "Nerve Fresh™", "slug": "nerve-fresh", "links": ["/nerve-fresh-review", "/showcase/nerve-fresh", "/go/nerve-fresh"]},
     {"num": "45", "name": "Quietum Plus™", "slug": "quietum-plus", "links": ["/quietum-plus-review", "/showcase/quietum-plus", "/go/quietum-plus"]},
     {"num": "46", "name": "ZenCortex™", "slug": "zencortex", "links": ["/zencortex-review", "/showcase/zencortex", "/go/zencortex"]},
-    {"num": "47", "name": "NervoGen Pro™", "slug": "nervogen", "links": ["/nervogen-pro-review", "/showcase/nervogen", "/go/nervogen"]}
+    {"num": "47", "name": "NervoGen Pro™", "slug": "nervogen", "links": ["/nervogen-pro-review", "/showcase/nervogen", "/go/nervogen"]},
+    {"num": "48", "name": "Prostadine™", "slug": "prostadine", "links": ["/prostadine-review", "/de/prostadine-erfahrungen", "/es/prostadine-opiniones", "/fr/prostadine-avis"]},
+    {"num": "49", "name": "Gluco6™", "slug": "gluco6", "links": ["/gluco6-review", "/de/gluco6-review-erfahrungen", "/es/gluco6-review-opiniones", "/fr/gluco6-review-avis"]},
+    {"num": "50", "name": "Pineal XT™", "slug": "pineal-xt", "links": ["/pineal-xt-review", "/de/pineal-xt-erfahrungen", "/es/pineal-xt-opiniones", "/fr/pineal-xt-avis"]},
+    {"num": "51", "name": "Mitolyn™", "slug": "mitolyn", "links": ["/mitolyn-review", "/de/mitolyn-erfahrungen", "/es/mitolyn-opiniones", "/fr/mitolyn-avis"]}
 ]
 
 _traffic_cache = {"timestamp": 0, "data": None}
@@ -188,7 +194,8 @@ def fetch_cloudflare_traffic(hours=24, force=False):
             # Views calculation
             views = 0
             for l in prod["links"]:
-                views += path_counts.get(l, 0)
+                if not l.startswith('/go/'):
+                    views += path_counts.get(l, 0)
 
             # Additional path matching
             for p, count in path_counts.items():
@@ -199,13 +206,11 @@ def fetch_cloudflare_traffic(hours=24, force=False):
 
             # Clicks calculation
             clicks = path_counts.get(f'/go/{slug}', 0)
-            if '-' in slug:
-                clicks += path_counts.get(f'/go/{clean_slug}', 0)
-            else:
-                for p, count in path_counts.items():
-                    if p.startswith('/go/') and clean_slug == p.replace('/go/', '').replace('-', ''):
-                        if p != f'/go/{slug}':
-                            clicks += count
+            for p, count in path_counts.items():
+                if p.startswith('/go/') and p != f'/go/{slug}':
+                    go_part = p[4:].lower()
+                    if go_part.replace('-', '') == clean_slug or any(go_part == f'{slug}{suf}' for suf in ('-tsl', '-vsl', '-dtc')):
+                        clicks += count
 
             ctr_num = (clicks / views * 100) if views > 0 else 0.0
             ctr_str = f"{ctr_num:.1f}%"
@@ -265,80 +270,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daily Health Review | Live Sales & Affiliate Command Center (111 Ativos • 5 Armas)</title>
-  <script src="https://cdn.tailwindcss.com">
-    // Real-Time Cloudflare Traffic & Clicks Loader
-    async function loadTrafficData(force = false) {
-      const icon = document.getElementById('traffic-refresh-icon');
-      if (icon) icon.classList.add('fa-spin');
-      try {
-        const url = force ? '/api/traffic?nocache=' + Date.now() : '/api/traffic';
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data.success) {
-          document.getElementById('traffic-presell-visits').textContent = (data.total_presell_visits || 0).toLocaleString();
-          document.getElementById('traffic-offer-clicks').textContent = (data.total_offer_clicks || 0).toLocaleString();
-          document.getElementById('traffic-overall-ctr').textContent = data.overall_ctr || '0.0%';
-          
-          if (data.top_product && data.top_product.slug !== 'None') {
-            document.getElementById('traffic-top-product').textContent = data.top_product.slug.toUpperCase();
-            document.getElementById('traffic-top-product-sub').innerHTML = `<i class="fa-solid fa-fire text-amber-400"></i> ${data.top_product.clicks} cliques (${data.top_product.ctr} CTR)`;
-          }
-          
-          if (data.updated_at) {
-            document.getElementById('traffic-last-sync').innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Atualizado às ${data.updated_at.split(' ')[1]}`;
-          }
-
-          // Populate table rows with traffic badge
-          const rows = document.querySelectorAll('#tableBody tr');
-          rows.forEach(tr => {
-            const goLink = tr.querySelector('a[href*="/go/"]');
-            if (goLink) {
-              const href = goLink.getAttribute('href');
-              const parts = href.split('/go/');
-              if (parts.length > 1) {
-                const slug = parts[1].replace(/\/+$/, '').toLowerCase();
-                const pData = data.products[slug] || data.products[slug.replace('-', '')] || {views: 0, clicks: 0, ctr: '0.0%'};
-                
-                let trafficCell = tr.querySelector('.traffic-metric-cell');
-                if (!trafficCell) {
-                  trafficCell = document.createElement('td');
-                  trafficCell.className = 'p-3.5 text-center traffic-metric-cell font-mono text-xs bg-slate-950/40 border-x border-cyan-500/20';
-                  // Always insert right after the 2nd child (Produto Oficial) so column alignment is 100% rock-solid
-                  if (tr.children.length >= 2) {
-                    tr.insertBefore(trafficCell, tr.children[2]);
-                  } else {
-                    tr.appendChild(trafficCell);
-                  }
-                }
-                
-                const viewsBadge = `<span class="${pData.views > 0 ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-500/40' : 'bg-slate-900/60 text-slate-500 border border-slate-800'} px-2 py-0.5 rounded font-bold flex items-center gap-1" title="${pData.views} leituras na Presell / Review"><i class="fa-regular fa-eye text-[11px] ${pData.views > 0 ? 'text-cyan-400' : 'text-slate-600'}"></i> ${pData.views}</span>`;
-                
-                const clicksBadge = `<span class="${pData.clicks > 0 ? 'bg-amber-950/80 text-amber-300 border border-amber-500/40' : 'bg-slate-900/60 text-slate-500 border border-slate-800'} px-2 py-0.5 rounded font-bold flex items-center gap-1" title="${pData.clicks} cliques no botão para a Oferta Oficial (/go/)"><i class="fa-solid fa-arrow-up-right-from-square text-[10px] ${pData.clicks > 0 ? 'text-amber-400' : 'text-slate-600'}"></i> ${pData.clicks}</span>`;
-                
-                const ctrBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-black border ${pData.clicks > 0 ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/50 shadow-sm' : 'bg-slate-900/60 text-slate-600 border-slate-800'}" title="Taxa de Passagem (CTR)">${pData.ctr}</span>`;
-                
-                trafficCell.innerHTML = `
-                  <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl bg-slate-950/90 border border-slate-800/80 shadow-md whitespace-nowrap">
-                    ${viewsBadge}
-                    <span class="text-slate-600 font-bold text-[10px]">➔</span>
-                    ${clicksBadge}
-                    ${ctrBadge}
-                  </div>
-                `;
-              }
-            }
-          });
-        }
-      } catch (e) {
-        console.error('Error loading traffic data:', e);
-      } finally {
-        if (icon) icon.classList.remove('fa-spin');
-      }
-    }
-
-    loadTrafficData();
-    setInterval(loadTrafficData, 60000);
-  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
@@ -445,9 +377,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <i class="fa-solid fa-shield-halved"></i>
           </div>
         </div>
-        <div class="text-3xl font-black text-white">47 Produtos Ativos</div>
+        <div class="text-3xl font-black text-white">51 Produtos Ativos</div>
         <div class="text-xs text-cyan-200/80 mt-2 flex items-center gap-1">
-          <i class="fa-solid fa-check-double"></i> 46 Reviews Magazine 100% Blindados + Showcases + Advertorials
+          <i class="fa-solid fa-check-double"></i> 50 Reviews Magazine 100% Blindados + Showcases + Advertorials
         </div>
       </div>
 
@@ -872,18 +804,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
           <h2 class="text-base font-black text-white flex items-center gap-2">
-            <i class="fa-solid fa-table-cells-large text-emerald-400"></i> Matriz Completa de 47 Produtos (Artigos Pre-Sell &amp; Showcases Oficiais)
+            <i class="fa-solid fa-table-cells-large text-emerald-400"></i> Matriz Completa de 51 Produtos (Artigos Pre-Sell &amp; Showcases Oficiais)
           </h2>
           <p class="text-xs text-slate-400">Clique para abrir e auditar qualquer artigo ou página de vendas oficial do seu portal</p>
         </div>
         
         <div class="flex flex-wrap items-center gap-2">
           <!-- Filter Buttons -->
-          <button onclick="filterTable('all')" id="btn-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow">Todos (47)</button>
+          <button onclick="filterTable('all')" id="btn-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow">Todos (51)</button>
           <button onclick="filterTable('whitelist')" id="btn-filter-wl" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-600 hover:text-white transition">⭐ VIP Whitelist (9)</button>
-          <button onclick="filterTable('clickbank')" id="btn-filter-cb" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">ClickBank (24)</button>
+          <button onclick="filterTable('clickbank')" id="btn-filter-cb" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">ClickBank (26)</button>
           <button onclick="filterTable('digistore')" id="btn-filter-ds" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">Digistore24 (13)</button>
-          <button onclick="filterTable('buygoods')" id="btn-filter-bg" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">BuyGoods (4)</button>
+          <button onclick="filterTable('buygoods')" id="btn-filter-bg" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">BuyGoods (6)</button>
           
           <!-- Instant Search Input -->
           <div class="relative">
@@ -2625,7 +2557,147 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                   </button>
                 </div>
               </td>
-                          <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
+              <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
+            </tr>
+
+            <!-- 48. Prostadine -->
+            <tr class="hover:bg-slate-800/50 transition product-row bg-purple-950/20" data-platform="buygoods" data-whitelist="true">
+              <td class="p-3.5 text-slate-500 font-mono">48</td>
+              <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse"></span> Prostadine™ <span class="bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[9px] font-bold px-1.5 py-0.5 rounded ml-1">BUYGOODS 65% FE / 60% BE</span>
+              </td>
+              <td class="p-3.5"><span class="badge-bg text-[10px] font-bold px-2 py-0.5 rounded">BuyGoods</span></td>
+              <td class="p-3.5 text-slate-300">Suporte Urinário &amp; Prostático em Gotas Marinhas (Nori Yaki, Wakame, Kelp, Saw Palmetto, Shilajit)</td>
+              <td class="p-3.5 text-emerald-400 font-bold">65% FE / 60% BE Revshare • 60d Guarantee</td>
+              <td class="p-3.5">
+                <a href="https://dailyhealthreviewus.com/prostadine-review/" target="_blank" class="text-cyan-400 hover:underline flex items-center gap-1 font-mono font-bold">
+                  /prostadine-review <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </td>
+              <td class="p-3.5">
+                <span class="text-slate-500 text-[10px] font-mono">EN/DE/ES/FR</span>
+              </td>
+              <td class="p-3.5">
+                <a href="https://dailyhealthreviewus.com/prostadine-review/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1 font-mono font-bold">
+                  /prostadine-review <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </td>
+              <td class="p-3.5">
+                <div class="flex items-center gap-2">
+                  <a href="https://dailyhealthreviewus.com/go/prostadine-tsl" target="_blank" class="text-purple-300 hover:text-purple-200 flex items-center gap-1 font-mono text-[11px] font-bold bg-purple-950/60 border border-purple-800/80 px-2 py-0.5 rounded">
+                    /go/prostadine-tsl <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                  </a>
+                  <button onclick="copyLink('https://dailyhealthreviewus.com/go/prostadine-tsl', this)" class="text-slate-500 hover:text-slate-300 transition text-[11px]">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+              </td>
+              <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
+            </tr>
+
+            <!-- 49. Gluco6 -->
+            <tr class="hover:bg-slate-800/50 transition product-row bg-sky-950/20" data-platform="clickbank" data-whitelist="true">
+              <td class="p-3.5 text-slate-500 font-mono">49</td>
+              <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span> Gluco6™ <span class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[9px] font-bold px-1.5 py-0.5 rounded ml-1">CB 75% FE</span>
+              </td>
+              <td class="p-3.5"><span class="badge-cb text-[10px] font-bold px-2 py-0.5 rounded">ClickBank</span></td>
+              <td class="p-3.5 text-slate-300">Sensibilidade à Insulina, Glicemia &amp; Suporte GLUT-4 (Sukre™, TeaCrine®, Gymnema, Crómio)</td>
+              <td class="p-3.5 text-emerald-400 font-bold">75% Front-End • 60d Guarantee</td>
+              <td class="p-3.5">
+                <a href="https://dailyhealthreviewus.com/gluco6-review/" target="_blank" class="text-cyan-400 hover:underline flex items-center gap-1 font-mono font-bold">
+                  /gluco6-review <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </td>
+              <td class="p-3.5">
+                <span class="text-slate-500 text-[10px] font-mono">EN/DE/ES/FR</span>
+              </td>
+              <td class="p-3.5">
+                <a href="https://dailyhealthreviewus.com/gluco6-review/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1 font-mono font-bold">
+                  /gluco6-review <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </td>
+              <td class="p-3.5">
+                <div class="flex items-center gap-2">
+                  <a href="https://dailyhealthreviewus.com/go/gluco6" target="_blank" class="text-sky-400 hover:text-sky-300 flex items-center gap-1 font-mono text-[11px] font-bold bg-sky-950/60 border border-sky-800/80 px-2 py-0.5 rounded">
+                    /go/gluco6 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                  </a>
+                  <button onclick="copyLink('https://dailyhealthreviewus.com/go/gluco6', this)" class="text-slate-500 hover:text-slate-300 transition text-[11px]">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+              </td>
+              <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
+            </tr>
+
+            <!-- 50. Pineal XT -->
+            <tr class="hover:bg-slate-800/50 transition product-row bg-purple-950/20" data-platform="buygoods" data-whitelist="true">
+              <td class="p-3.5 text-slate-500 font-mono">50</td>
+              <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse"></span> Pineal XT™ <span class="bg-purple-500/20 text-purple-300 border border-purple-500/40 text-[9px] font-bold px-1.5 py-0.5 rounded ml-1">BUYGOODS 55% FE / 55% BE</span>
+              </td>
+              <td class="p-3.5"><span class="badge-bg text-[10px] font-bold px-2 py-0.5 rounded">BuyGoods</span></td>
+              <td class="p-3.5 text-slate-300">Suporte Neuroendócrino &amp; Glândula Pineal (Iodo, Bardana, Chaga, Clorela, Amla, Schisandra)</td>
+              <td class="p-3.5 text-emerald-400 font-bold">55% FE / 55% BE Revshare • 365d Guarantee</td>
+              <td class="p-3.5">
+                <a href="https://dailyhealthreviewus.com/pineal-xt-review/" target="_blank" class="text-cyan-400 hover:underline flex items-center gap-1 font-mono font-bold">
+                  /pineal-xt-review <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </td>
+              <td class="p-3.5">
+                <span class="text-slate-500 text-[10px] font-mono">EN/DE/ES/FR</span>
+              </td>
+              <td class="p-3.5">
+                <a href="https://dailyhealthreviewus.com/pineal-xt-review/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1 font-mono font-bold">
+                  /pineal-xt-review <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </td>
+              <td class="p-3.5">
+                <div class="flex items-center gap-2">
+                  <a href="https://dailyhealthreviewus.com/go/pineal-xt-tsl" target="_blank" class="text-purple-300 hover:text-purple-200 flex items-center gap-1 font-mono text-[11px] font-bold bg-purple-950/60 border border-purple-800/80 px-2 py-0.5 rounded">
+                    /go/pineal-xt-tsl <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                  </a>
+                  <button onclick="copyLink('https://dailyhealthreviewus.com/go/pineal-xt-tsl', this)" class="text-slate-500 hover:text-slate-300 transition text-[11px]">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+              </td>
+              <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
+            </tr>
+
+            <!-- 51. Mitolyn -->
+            <tr class="hover:bg-slate-800/50 transition product-row bg-sky-950/20" data-platform="clickbank" data-whitelist="true">
+              <td class="p-3.5 text-slate-500 font-mono">51</td>
+              <td class="p-3.5 font-bold text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span> Mitolyn™ <span class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[9px] font-bold px-1.5 py-0.5 rounded ml-1">CB MITOLYN</span>
+              </td>
+              <td class="p-3.5"><span class="badge-cb text-[10px] font-bold px-2 py-0.5 rounded">ClickBank</span></td>
+              <td class="p-3.5 text-slate-300">Metabolismo Mitocondrial Sem Cafeína (Maqui, Rhodiola, Astaxantina, Amla, Cacao, Schisandra)</td>
+              <td class="p-3.5 text-emerald-400 font-bold">$49–$79 Packs • 90d Guarantee</td>
+              <td class="p-3.5">
+                <a href="https://dailyhealthreviewus.com/mitolyn-review/" target="_blank" class="text-cyan-400 hover:underline flex items-center gap-1 font-mono font-bold">
+                  /mitolyn-review <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </td>
+              <td class="p-3.5">
+                <span class="text-slate-500 text-[10px] font-mono">EN/DE/ES/FR</span>
+              </td>
+              <td class="p-3.5">
+                <a href="https://dailyhealthreviewus.com/mitolyn-review/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1 font-mono font-bold">
+                  /mitolyn-review <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </td>
+              <td class="p-3.5">
+                <div class="flex items-center gap-2">
+                  <a href="https://dailyhealthreviewus.com/go/mitolyn" target="_blank" class="text-sky-400 hover:text-sky-300 flex items-center gap-1 font-mono text-[11px] font-bold bg-sky-950/60 border border-sky-800/80 px-2 py-0.5 rounded">
+                    /go/mitolyn <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                  </a>
+                  <button onclick="copyLink('https://dailyhealthreviewus.com/go/mitolyn', this)" class="text-slate-500 hover:text-slate-300 transition text-[11px]">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+              </td>
+              <td class="p-3.5"><span class="bg-emerald-950 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400"></i> 5 ARMAS OK</span></td>
             </tr>
 
           </tbody>
@@ -2663,7 +2735,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <!-- Footer -->
   <footer class="border-t border-slate-800 text-center py-6 text-xs text-slate-500">
-    Daily Health Review Live Analytics • Conectado à API ClickBank REST 1.3 • Nickname: <strong class="text-slate-300">eusimar72</strong> • 38 Ofertas e Showcases Conectados
+    Daily Health Review Live Analytics • Conectado à API ClickBank REST 1.3 • Nickname: <strong class="text-slate-300">eusimar72</strong> • 51 Ofertas e Showcases Conectados
   </footer>
 
   <script>
@@ -2848,8 +2920,9 @@ Todas as 5 armas de conversão estão 100% ativas em todos os produtos.`);
               const href = goLink.getAttribute('href');
               const parts = href.split('/go/');
               if (parts.length > 1) {
-                const slug = parts[1].replace(/\/+$/, '').toLowerCase();
-                const pData = data.products[slug] || data.products[slug.replace('-', '')] || {views: 0, clicks: 0, ctr: '0.0%'};
+                const slug = parts[1].replace(/\\/+$/, '').toLowerCase();
+                const baseSlug = slug.replace(/-(tsl|vsl|dtc)$/, '');
+                const pData = data.products[slug] || data.products[baseSlug] || data.products[baseSlug.replace('-', '')] || {views: 0, clicks: 0, ctr: '0.0%'};
                 
                 let trafficCell = tr.querySelector('.traffic-metric-cell');
                 if (!trafficCell) {
@@ -2880,9 +2953,16 @@ Todas as 5 armas de conversão estão 100% ativas em todos os produtos.`);
               }
             }
           });
+        } else {
+          document.getElementById('traffic-presell-visits').textContent = '0';
+          document.getElementById('traffic-offer-clicks').textContent = '0';
+          document.getElementById('traffic-overall-ctr').textContent = '0.0%';
+          document.getElementById('traffic-last-sync').innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400"></i> ${data.error || 'Erro ao sincronizar'}`;
         }
       } catch (e) {
         console.error('Error loading traffic data:', e);
+        const syncEl = document.getElementById('traffic-last-sync');
+        if (syncEl) syncEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-400"></i> Falha de conexão';
       } finally {
         if (icon) icon.classList.remove('fa-spin');
       }
@@ -2922,9 +3002,9 @@ class DashboardHandler(SimpleHTTPRequestHandler):
                 data = {
                     "status": "ONLINE",
                     "port": PORT,
-                    "products_count": 47,
-                    "showcases_count": 47,
-                    "reviews_count": 46,
+                    "products_count": 51,
+                    "showcases_count": 51,
+                    "reviews_count": 50,
                     "advertorials_count": 36,
                     "total_assets": 122,
                     "weapons_status": "5_WEAPONS_ACTIVE",
@@ -2971,7 +3051,7 @@ def start_server():
     print("\n=======================================================")
     print("[+] CLICKBANK & DIGISTORE LIVE SALES DASHBOARD ATIVO!")
     print("[+] API Status: ONLINE (Conectada a ClickBank REST 1.3)")
-    print(f"[+] 47 PRODUTOS (3 REDES: CLICKBANK, DIGISTORE24, BUYGOODS) ATUALIZADOS")
+    print(f"[+] 51 PRODUTOS (3 REDES: CLICKBANK, DIGISTORE24, BUYGOODS) ATUALIZADOS")
     print(f"[+] Acesse no seu navegador: http://localhost:{PORT}")
     print("=======================================================\n")
     try:

@@ -156,6 +156,8 @@ const REDIRECTS_302 = {
   "/go/nervogen-vsl": "https://thenervogen.com/video.php?aff_id=52706&subid=dhr",
   "/go/zencortex": "https://zencortex24.com/b/order-now.php?aff_id=189046&subid=dhr",
   "/go/zen-cortex": "https://zencortex24.com/b/order-now.php?aff_id=189046&subid=dhr",
+  "/go/prodentim-tsl": "https://8e01330llbokexfevijb-nq74a.hop.clickbank.net",
+  "/go/prodentim-vsl": "https://myprodentim101.com/video.php?hop=eusimar72",
   "/go/zencortex-tsl": "https://zencortex24.com/b/order-now.php?aff_id=189046&subid=dhr",
   "/go/zencortex-vsl": "https://zencortex24.com/b/101.php?aff_id=189046&subid=dhr",
   "/go/quietum-plus": "https://826d7czojafjbsci4gomri6d1i.hop.clickbank.net/?cbpage=tsl",
@@ -301,6 +303,202 @@ export async function onRequest(context) {
     return Response.redirect(targetUrl, 302);
   }
   
+  // 2.5 Cookbook R2 Delivery & Stripe Verification Routes
+  if (path === '/cookbook/free-pdf') {
+    return serveCookbookFreePdf(context.env);
+  }
+  if (path === '/cookbook/access-status') {
+    return handleCookbookAccessStatus(context.request, context.env);
+  }
+  if (path === '/cookbook/thank-you') {
+    return handleCookbookThankYou(context, url);
+  }
+  if (path.startsWith('/cookbook/files/')) {
+    return handleCookbookProtectedFile(context.request, context.env, path.slice('/cookbook/files/'.length));
+  }
+
   // 3. Fallthrough to static asset
   return context.next();
+}
+
+const COOKBOOK_MAIN_PROD = 'prod_VkJFygJEbRN9SZ';
+const COOKBOOK_BUMP_PROD = 'prod_VkJFhQuvcatGh9';
+const COOKBOOK_COOKIE_NAME = 'dhr_cb_token';
+
+const COOKBOOK_FILES = {
+  '500-healthy-recipes-interactive.pdf': { key: '500-healthy-recipes-interactive.pdf', mask: 1, filename: '500_Healthy_Recipes_Interactive_Edition.pdf' },
+  'bonus-01-kitchen-relief-kit.pdf': { key: 'bonus-01-kitchen-relief-kit.pdf', mask: 1, filename: 'Bonus_01_Kitchen_Relief_Kit.pdf' },
+  'bonus-02-30-day-meal-plan.pdf': { key: 'bonus-02-30-day-meal-plan.pdf', mask: 1, filename: 'Bonus_02_30_Day_Meal_Plan.pdf' },
+  'bonus-03-weekly-shopping-lists.pdf': { key: 'bonus-03-weekly-shopping-lists.pdf', mask: 1, filename: 'Bonus_03_Weekly_Shopping_Lists.pdf' },
+  'bump-express-50-card-fridge-pack.pdf': { key: 'bump-express-50-card-fridge-pack.pdf', mask: 2, filename: 'Express_50_Card_Fridge_Pack_4x6.pdf' }
+};
+
+function parseCookbookCookies(cookieHeader) {
+  const out = {};
+  if (!cookieHeader) return out;
+  for (const part of cookieHeader.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx > 0) {
+      out[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return out;
+}
+
+function toHex(buffer) {
+  return Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function timingSafeEqualStr(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function hmacHex(secret, message) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(message));
+  return toHex(sig);
+}
+
+async function signCookbookToken(secret, exp, mask) {
+  const payload = `${exp}.${mask}`;
+  const sig = await hmacHex(secret, payload);
+  return `${payload}.${sig}`;
+}
+
+async function verifyCookbookToken(secret, token) {
+  if (!secret || !token) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const exp = Number(parts[0]);
+  const mask = Number(parts[1]);
+  if (!Number.isFinite(exp) || !Number.isFinite(mask) || exp <= Math.floor(Date.now() / 1000) || mask <= 0) {
+    return null;
+  }
+  const expected = await hmacHex(secret, `${parts[0]}.${parts[1]}`);
+  if (!timingSafeEqualStr(expected, parts[2])) return null;
+  return { exp, mask };
+}
+
+function cookbookForbiddenResponse() {
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Access Restricted | Daily Health Review</title><style>body{font-family:system-ui,sans-serif;background:#FBF7EF;color:#1A241E;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px}.box{max-width:520px;background:#fff;border:1px solid rgba(26,36,30,.14);border-radius:18px;padding:32px;text-align:center}a.btn{display:inline-block;margin-top:16px;background:#1F4D35;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}</style></head><body><div class="box"><h1>403 &mdash; Member Access Required</h1><p>This download area is unlocked automatically right after Stripe checkout. If your browser session expired, email <strong>editorial@dailyhealthreviewus.com</strong> with your receipt email and we will restore access.</p><a class="btn" href="/cookbook/">View 500 Healthy Recipes Pack &rarr;</a></div></body></html>`;
+  return new Response(html, {
+    status: 403,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+  });
+}
+
+async function serveCookbookFreePdf(env) {
+  if (!env || !env.DHR_FILES) return new Response('Storage not bound', { status: 503 });
+  const obj = await env.DHR_FILES.get('free-10-quick-recipes.pdf');
+  if (!obj) return new Response('File not found', { status: 404 });
+  return new Response(obj.body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Length': String(obj.size),
+      'Content-Disposition': 'inline; filename="10_Quick_Recipes_Under_25_Min.pdf"',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Robots-Tag': 'noindex, nofollow'
+    }
+  });
+}
+
+async function handleCookbookAccessStatus(request, env) {
+  const cookies = parseCookbookCookies(request.headers.get('Cookie'));
+  const parsed = await verifyCookbookToken(env && env.DHR_DELIVERY_SECRET, cookies[COOKBOOK_COOKIE_NAME]);
+  if (!parsed) {
+    return new Response(JSON.stringify({ main: false, bump: false }), {
+      status: 403,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+    });
+  }
+  return new Response(JSON.stringify({ main: Boolean(parsed.mask & 1), bump: Boolean(parsed.mask & 2) }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+  });
+}
+
+async function fetchStripeSessionMask(env, sessionId) {
+  if (!env || !env.STRIPE_LIVE_KEY || !sessionId || !sessionId.startsWith('cs_')) return 0;
+  try {
+    const res = await fetch(
+      `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=line_items.data.price.product`,
+      { headers: { Authorization: `Bearer ${env.STRIPE_LIVE_KEY}` } }
+    );
+    if (!res.ok) return 0;
+    const data = await res.json();
+    if (data.payment_status !== 'paid') return 0;
+    let mask = 0;
+    const items = (data.line_items && data.line_items.data) || [];
+    for (const item of items) {
+      const prod = item && item.price ? item.price.product : null;
+      const prodId = typeof prod === 'string' ? prod : (prod && prod.id) || '';
+      if (prodId === COOKBOOK_MAIN_PROD) mask |= 1;
+      if (prodId === COOKBOOK_BUMP_PROD) mask |= 2;
+    }
+    return mask;
+  } catch {
+    return 0;
+  }
+}
+
+async function handleCookbookThankYou(context, url) {
+  const { request, env } = context;
+  const cookies = parseCookbookCookies(request.headers.get('Cookie'));
+  const existing = await verifyCookbookToken(env && env.DHR_DELIVERY_SECRET, cookies[COOKBOOK_COOKIE_NAME]);
+  const existingMask = existing ? existing.mask : 0;
+
+  const sessionId = url.searchParams.get('session_id') || '';
+  const stripeMask = sessionId ? await fetchStripeSessionMask(env, sessionId) : 0;
+  const finalMask = existingMask | stripeMask;
+
+  if (finalMask <= 0) {
+    return cookbookForbiddenResponse();
+  }
+
+  const staticRes = await context.next();
+  const headers = new Headers(staticRes.headers);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('X-Robots-Tag', 'noindex, nofollow');
+
+  if (stripeMask > 0 && env && env.DHR_DELIVERY_SECRET) {
+    const exp = Math.floor(Date.now() / 1000) + 2592000; // 30 days
+    const token = await signCookbookToken(env.DHR_DELIVERY_SECRET, exp, finalMask);
+    headers.append(
+      'Set-Cookie',
+      `${COOKBOOK_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/cookbook; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000`
+    );
+  }
+
+  return new Response(staticRes.body, { status: staticRes.status, headers });
+}
+
+async function handleCookbookProtectedFile(request, env, slug) {
+  const entry = COOKBOOK_FILES[slug];
+  if (!entry) return new Response('Not found', { status: 404 });
+
+  const cookies = parseCookbookCookies(request.headers.get('Cookie'));
+  const parsed = await verifyCookbookToken(env && env.DHR_DELIVERY_SECRET, cookies[COOKBOOK_COOKIE_NAME]);
+  if (!parsed || (parsed.mask & entry.mask) !== entry.mask) {
+    return cookbookForbiddenResponse();
+  }
+
+  if (!env || !env.DHR_FILES) return new Response('Storage not bound', { status: 503 });
+  const obj = await env.DHR_FILES.get(entry.key);
+  if (!obj) return new Response('File not found', { status: 404 });
+
+  return new Response(obj.body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Length': String(obj.size),
+      'Content-Disposition': `attachment; filename="${entry.filename}"`,
+      'Cache-Control': 'private, no-store',
+      'X-Robots-Tag': 'noindex, nofollow'
+    }
+  });
 }
