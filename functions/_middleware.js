@@ -143,6 +143,16 @@ const REDIRECTS_301 = {
 };
 
 const REDIRECTS_302 = {
+  "/go/prostadine-tsl": "https://theprostadine.com/text.php?aff_id=543234&subid=dhr",
+  "/go/prostadine-vsl": "https://theprostadine.com/video.php?aff_id=543234&subid=dhr",
+  "/go/prostadine-dtc": "https://theprostadine.com/start/index.php?aff_id=543234&subid=dhr",
+  "/go/prostadine": "https://theprostadine.com/text.php?aff_id=543234&subid=dhr",
+  "/go/gluco6": "https://17cda18rukgc8q6ezjej8t2q4k.hop.clickbank.net",
+  "/go/pineal-xt-tsl": "https://pxt.pinealxt.com/byg/presentation/tsl.php?aff_id=12162&subid=dhr",
+  "/go/pineal-xt-vsl": "https://pxt.pinealxt.com/byg/presentation/index.php?aff_id=12162&subid=dhr",
+  "/go/pineal-xt": "https://pxt.pinealxt.com/byg/presentation/tsl.php?aff_id=12162&subid=dhr",
+  "/go/pinealxt": "https://pxt.pinealxt.com/byg/presentation/tsl.php?aff_id=12162&subid=dhr",
+  "/go/mitolyn": "https://hop.clickbank.net/?affiliate=eusimar72&vendor=mitolyn",
   "/go/advanced-joint": "https://www.advancedbionutritionals.com/DS24/Advanced-Joint/Beat-Joint-Pain-With-Cucumbers.htm#aff=eusimar72",
   "/go/advanced-amino": "https://www.digistore24.com/redir/472629/eusimar72/",
   "/go/advanced-collagen": "https://www.advancedbionutritionals.com/DS24/Collagen/This-Simple-10-Second-Kitchen-Test/HD.htm#aff=eusimar72",
