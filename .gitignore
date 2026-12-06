@@ -17,3 +17,4 @@ official_*.html
 .cloudflare_config.json
 dashboard.py.bak
 scratch/delivery_secret.txt
+shop/free-500-recipes/assets/500_Healthy_Recipes_Manus_A4.pdf
