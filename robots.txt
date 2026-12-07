@@ -1,6 +1,13 @@
 User-agent: *
 Allow: /
 Disallow: /go/
+Disallow: /protocol
+Disallow: /apothecary
+Disallow: /somatic
+Disallow: /cleanse
+Disallow: /heart
+Disallow: /arteries
+Disallow: /buy/
 Disallow: /articles/
 Disallow: /official_*
 Disallow: /*TEMPLATE*
