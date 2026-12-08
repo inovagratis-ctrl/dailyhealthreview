@@ -8,7 +8,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import webbrowser
 import threading
 
-API_KEY = "API-C6JT52HMN2YWGH0YK3IFCI8O3D37X5O4VLTV"
+API_KEY = "API-EER76WUL6R5CSUP8O5QMAYH9BV22022GIX3A"
 ACCOUNT_NICKNAME = "eusimar72"
 DIGISTORE_ID = "eusimar72"
 PORT = 8080
@@ -141,13 +141,15 @@ def fetch_cloudflare_traffic(hours=24, force=False):
               datetime_geq: $since,
               datetime_leq: $until
             },
-            limit: 1000,
+            limit: 2000,
             orderBy: [count_DESC]
           ) {
             count
             dimensions {
               clientRequestPath
               edgeResponseStatus
+              clientCountryName
+              userAgent
             }
           }
         }
@@ -176,12 +178,49 @@ def fetch_cloudflare_traffic(hours=24, force=False):
             res = json.loads(resp.read().decode('utf-8'))
             items = res.get('data', {}).get('viewer', {}).get('zones', [{}])[0].get('httpRequestsAdaptiveGroups', [])
 
+        BOT_TOKENS = (
+            'bot', 'python', 'curl', 'crawl', 'spider', 'headless', 'slurp',
+            'pinterest', 'ahrefs', 'semrush', 'bing', 'google', 'go-http',
+            'urllib', 'httpx', 'wget', 'node', 'early hints', 'applebot',
+            'gpt', 'claude', 'perplexity', 'facebookexternalhit'
+        )
         path_counts = {}
+        raw_go_clicks = 0
+        br_go_clicks = 0
+        bot_or_err_clicks = 0
         for it in items:
-            p = it.get('dimensions', {}).get('clientRequestPath', '').strip().rstrip('/')
+            dims = it.get('dimensions', {})
+            p = dims.get('clientRequestPath', '').strip().rstrip('/')
+            st = int(dims.get('edgeResponseStatus') or 0)
+            ctry = (dims.get('clientCountryName') or '').upper()
+            ua_raw = dims.get('userAgent') or ''
+            ua = ua_raw.lower().strip()
             c = it.get('count', 0)
-            if p and not any(p.endswith(ext) for ext in ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.woff', '.ico', '.css', '.js']):
-                path_counts[p] = path_counts.get(p, 0) + c
+            if not p or any(p.endswith(ext) for ext in ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.woff', '.woff2', '.ico', '.css', '.js']):
+                continue
+
+            is_go = p.startswith('/go/')
+            if is_go:
+                raw_go_clicks += c
+
+            # Filter out HTTP >= 400 (504 Early Hints / 404), bots/scripts, and bare Chrome/124 audit script UA
+            is_bot = (
+                st >= 400
+                or not ua
+                or ua == 'mozilla/5.0'
+                or ('chrome/124.0 safari/537.36' in ua and 'khtml, like gecko' not in ua)
+                or any(tok in ua for tok in BOT_TOKENS)
+            )
+            if is_bot:
+                if is_go:
+                    bot_or_err_clicks += c
+                continue
+            if ctry == 'BR':
+                if is_go:
+                    br_go_clicks += c
+                continue
+
+            path_counts[p] = path_counts.get(p, 0) + c
 
         total_views = 0
         total_clicks = 0
@@ -245,6 +284,9 @@ def fetch_cloudflare_traffic(hours=24, force=False):
             "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "total_presell_visits": total_views,
             "total_offer_clicks": total_clicks,
+            "raw_go_clicks": raw_go_clicks,
+            "br_go_clicks": br_go_clicks,
+            "bot_or_err_clicks": bot_or_err_clicks,
             "overall_ctr": overall_ctr,
             "top_product": top_product,
             "products": products_result
@@ -447,8 +489,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             </div>
           </div>
           <div class="text-3xl font-black text-amber-300" id="traffic-offer-clicks">--</div>
-          <div class="text-[11px] text-amber-200/80 mt-1 flex items-center gap-1">
-            <i class="fa-solid fa-mouse-pointer text-amber-400"></i> Cliques no botão /go/ (Destino Final)
+          <div class="text-[11px] text-amber-200/80 mt-1 flex items-center gap-1" id="traffic-clicks-sub">
+            <i class="fa-solid fa-mouse-pointer text-amber-400"></i> Cliques internacionais reais (sem bots / sem BR)
           </div>
         </div>
 
@@ -2869,6 +2911,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             html += '</tbody></table></div>';
             container.innerHTML = html;
           }
+        } else {
+          const container = document.getElementById('orders-container');
+          if (container && data.error) {
+            container.innerHTML = `<div class="bg-amber-950/30 rounded-xl p-6 text-center border border-amber-500/40"><h3 class="text-sm font-bold text-amber-300 mb-1"><i class="fa-solid fa-triangle-exclamation"></i> ClickBank API REST (${data.error})</h3><p class="text-xs text-slate-300 max-w-lg mx-auto">A chave API configurada no dashboard retornou <strong>${data.error}</strong>. Confira suas vendas reais diretamente nos painéis oficiais da ClickBank, Digistore24 e BuyGoods ou atualize a API_KEY no dashboard.py.</p></div>`;
+          }
         }
       } catch (e) {
         console.error('Erro ao buscar dados:', e);
@@ -2937,6 +2984,10 @@ Todas as 5 armas de conversão estão 100% ativas em todos os produtos.`);
         if (data.success) {
           document.getElementById('traffic-presell-visits').textContent = (data.total_presell_visits || 0).toLocaleString();
           document.getElementById('traffic-offer-clicks').textContent = (data.total_offer_clicks || 0).toLocaleString();
+          const cSub = document.getElementById('traffic-clicks-sub');
+          if (cSub && data.raw_go_clicks !== undefined) {
+            cSub.innerHTML = `<i class="fa-solid fa-filter text-amber-400"></i> Bruto: ${data.raw_go_clicks} (${data.br_go_clicks} BR + ${data.bot_or_err_clicks} bots/504 filtrados)`;
+          }
           document.getElementById('traffic-overall-ctr').textContent = data.overall_ctr || '0.0%';
           
           if (data.top_product && data.top_product.slug !== 'None') {

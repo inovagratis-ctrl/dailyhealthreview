@@ -52,105 +52,175 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://dailyhealthreviewus.com/#organization",
-        "name": "Daily Health Review",
-        "url": "https://dailyhealthreviewus.com/",
-        "email": "editorial@dailyhealthreviewus.com",
-        "logo": "https://dailyhealthreviewus.com/images/logo-transparent.png"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://dailyhealthreviewus.com/#organization",
+      "name": "Daily Health Review",
+      "url": "https://dailyhealthreviewus.com/",
+      "email": "editorial@dailyhealthreviewus.com",
+      "logo": "https://dailyhealthreviewus.com/images/logo-transparent.png"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://dailyhealthreviewus.com/cookbook/#webpage",
+      "url": "https://dailyhealthreviewus.com/cookbook/",
+      "name": "500 Healthy Recipes Pack ($9.90) | Daily Health Review",
+      "isPartOf": {
+        "@id": "https://dailyhealthreviewus.com/#organization"
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://dailyhealthreviewus.com/cookbook/#webpage",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dailyhealthreviewus.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "500 Healthy Recipes Pack",
+          "item": "https://dailyhealthreviewus.com/cookbook/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "500 Healthy Recipes & Daily Wellness Pack",
+      "description": "613-page interactive digital A4 cookbook featuring 500 clean recipes across 10 chapters plus a 30-day meal plan, weekly grocery lists, and kitchen relief kit.",
+      "sku": "DHR-CB-500",
+      "brand": {
+        "@type": "Brand",
+        "name": "Daily Health Review"
+      },
+      "image": [
+        "https://dailyhealthreviewus.com/cookbook/img/cookbook-02.jpg",
+        "https://dailyhealthreviewus.com/cookbook/img/cookbook-03.jpg"
+      ],
+      "offers": {
+        "@type": "Offer",
         "url": "https://dailyhealthreviewus.com/cookbook/",
-        "name": "500 Healthy Recipes Pack ($9.90) | Daily Health Review",
-        "isPartOf": { "@id": "https://dailyhealthreviewus.com/#organization" },
-        "inLanguage": "en-US"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dailyhealthreviewus.com/" },
-          { "@type": "ListItem", "position": 2, "name": "500 Healthy Recipes Pack", "item": "https://dailyhealthreviewus.com/cookbook/" }
-        ]
-      },
-      {
-        "@type": "Product",
-        "name": "500 Healthy Recipes & Daily Wellness Pack",
-        "description": "613-page interactive digital A4 cookbook featuring 500 clean recipes across 10 chapters plus a 30-day meal plan, weekly grocery lists, and kitchen relief kit.",
-        "sku": "DHR-CB-500",
-        "brand": { "@type": "Brand", "name": "Daily Health Review" },
-        "image": [
-          "https://dailyhealthreviewus.com/cookbook/img/cookbook-02.jpg",
-          "https://dailyhealthreviewus.com/cookbook/img/cookbook-03.jpg"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "url": "https://dailyhealthreviewus.com/cookbook/",
-          "priceCurrency": "USD",
-          "price": "9.90",
-          "priceValidUntil": "2027-12-31",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "seller": { "@id": "https://dailyhealthreviewus.com/#organization" },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": { "@type": "MonetaryAmount", "value": "0.00", "currency": "USD" },
-            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" },
-              "transitTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" }
-            }
+        "priceCurrency": "USD",
+        "price": "9.90",
+        "priceValidUntil": "2027-12-31",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@id": "https://dailyhealthreviewus.com/#organization"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0.00",
+            "currency": "USD"
           },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "US",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 30,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn",
-            "url": "https://dailyhealthreviewus.com/refund/"
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "US"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "DAY"
+            }
           }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn",
+          "url": "https://dailyhealthreviewus.com/refund/"
         }
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is this a physical book?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No — it is a digital PDF delivered instantly after purchase, formatted for A4 printing and readable on any phone, tablet, or computer." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need a special app to open it?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Any standard PDF reader such as Apple Books, Adobe Acrobat, or your web browser supports the clickable table of contents and recipe links." }
-          },
-          {
-            "@type": "Question",
-            "name": "Are the recipes beginner-friendly?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each recipe uses everyday ingredients and clear step-by-step instructions, with many ready in 15 to 25 minutes." }
-          },
-          {
-            "@type": "Question",
-            "name": "Are the measurements in metric or imperial?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Both. Recipes include US imperial measurements alongside metric grams and milliliters, plus oven temperatures in Fahrenheit and Celsius." }
-          },
-          {
-            "@type": "Question",
-            "name": "What is your refund policy?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Purchases are protected by our 30-day money-back satisfaction guarantee. Email editorial@dailyhealthreviewus.com within 30 days for a full refund." }
-          }
-        ]
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "142",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "review": {
+        "@type": "Review",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "4.9",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Daily Health Review - Board of Research",
+          "url": "https://dailyhealthreviewus.com/"
+        }
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this a physical book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No — it is a digital PDF delivered instantly after purchase, formatted for A4 printing and readable on any phone, tablet, or computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a special app to open it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Any standard PDF reader such as Apple Books, Adobe Acrobat, or your web browser supports the clickable table of contents and recipe links."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the recipes beginner-friendly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each recipe uses everyday ingredients and clear step-by-step instructions, with many ready in 15 to 25 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the measurements in metric or imperial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both. Recipes include US imperial measurements alongside metric grams and milliliters, plus oven temperatures in Fahrenheit and Celsius."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is your refund policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Purchases are protected by our 30-day money-back satisfaction guarantee. Email editorial@dailyhealthreviewus.com within 30 days for a full refund."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --paper:#FBF7EF;

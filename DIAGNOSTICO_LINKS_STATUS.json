@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-06 09:17:50",
+  "timestamp": "2026-12-08 07:04:52",
   "total_products": 46,
   "showcases_ok": 36,
   "editorials_ok": 46,
@@ -94,7 +94,7 @@
       "advertorial_ok": true,
       "secret_slug": null,
       "go_route": "/go/colestzen",
-      "dest_url": "https://www.trycolestzen.com/video?aff_id=10566&subid=dhr",
+      "dest_url": "https://www.trycolestzen.com/dtc?aff_id=10566&subid=dhr",
       "aff_ok": true
     },
     {
@@ -118,7 +118,7 @@
       "advertorial_ok": true,
       "secret_slug": null,
       "go_route": "/go/livarix",
-      "dest_url": "https://www.trylivarix.com/video?aff_id=2330&subid=dhr",
+      "dest_url": "https://www.trylivarix.com/dtc?aff_id=2330&subid=dhr",
       "aff_ok": true
     },
     {
@@ -418,7 +418,7 @@
       "advertorial_ok": false,
       "secret_slug": "glucotrust-sleep-glucose-secret",
       "go_route": "/go/glucotrust",
-      "dest_url": "https://www.checkout-ds24.com/redir/600906/eusimar72/",
+      "dest_url": "https://getglucotrust.me/dtc/?aff_id=415194&subid=dhr",
       "aff_ok": true
     },
     {
@@ -514,7 +514,7 @@
       "advertorial_ok": false,
       "secret_slug": "nitricboost-male-stamina-secret",
       "go_route": "/go/nitricboost",
-      "dest_url": "https://d549316ruicd8samq8xf6o8o6r.hop.clickbank.net",
+      "dest_url": "https://trynitricboost.me/t2/dtc?aff_id=158314&subid=dhr",
       "aff_ok": true
     },
     {
