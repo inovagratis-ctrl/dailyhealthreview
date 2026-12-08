@@ -143,6 +143,11 @@ const REDIRECTS_301 = {
 };
 
 const REDIRECTS_302 = {
+  "/go/glucotrust-dtc": "https://getglucotrust.me/dtc/?aff_id=415194&subid=dhr",
+  "/go/glucotrust-tsl": "https://getglucotrust.me/?aff_id=415194&subid=dhr",
+  "/go/glucotrust-vsl": "https://getglucotrust.me/discovery/?aff_id=415194&subid=dhr",
+  "/go/glucotrust-noex": "https://getglucotrust.me/discovery-noex?aff_id=415194&subid=dhr",
+  "/go/glucotrust-noau": "https://getglucotrust.me/discovery-noau?aff_id=415194&subid=dhr",
   "/go/glucosana": "https://myglucosana.com/en/glucosana-pdp-fe?aff=eusimar72&cam=dhr",
   "/go/glucosana-cart": "https://myglucosana.com/en/glucosana-dtc-bb-fe?aff=eusimar72&cam=dhr",
   "/go/glucosana-de": "https://myglucosana.com/glucosana-pdp-fe?aff=eusimar72&cam=dhr",
