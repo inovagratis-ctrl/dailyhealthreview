@@ -343,6 +343,8 @@ export async function onRequest(context) {
 
 const COOKBOOK_MAIN_PROD = 'prod_VkJFygJEbRN9SZ';
 const COOKBOOK_BUMP_PROD = 'prod_VkJFhQuvcatGh9';
+const COOKBOOK_UPSELL_PROD = 'prod_VlzX1MuBUMEgd4';
+const COOKBOOK_DOWNSELL_PROD = 'prod_VlzYSDzbpgRp6l';
 const COOKBOOK_COOKIE_NAME = 'dhr_cb_token';
 
 const COOKBOOK_FILES = {
@@ -350,7 +352,9 @@ const COOKBOOK_FILES = {
   'bonus-01-kitchen-relief-kit.pdf': { key: 'bonus-01-kitchen-relief-kit.pdf', mask: 1, filename: 'Bonus_01_Kitchen_Relief_Kit.pdf' },
   'bonus-02-30-day-meal-plan.pdf': { key: 'bonus-02-30-day-meal-plan.pdf', mask: 1, filename: 'Bonus_02_30_Day_Meal_Plan.pdf' },
   'bonus-03-weekly-shopping-lists.pdf': { key: 'bonus-03-weekly-shopping-lists.pdf', mask: 1, filename: 'Bonus_03_Weekly_Shopping_Lists.pdf' },
-  'bump-express-50-card-fridge-pack.pdf': { key: 'bump-express-50-card-fridge-pack.pdf', mask: 2, filename: 'Express_50_Card_Fridge_Pack_4x6.pdf' }
+  'bump-express-50-card-fridge-pack.pdf': { key: 'bump-express-50-card-fridge-pack.pdf', mask: 2, filename: 'Express_50_Card_Fridge_Pack_4x6.pdf' },
+  'upsell-print-binder-edition.pdf': { key: 'upsell-print-binder-edition.pdf', mask: 4, filename: 'Print_And_Binder_Edition_Set.pdf' },
+  'downsell-100-recipe-card-deck.pdf': { key: 'downsell-100-recipe-card-deck.pdf', mask: 8, filename: '100_Recipe_Card_Deck_4x6_Printable.pdf' }
 };
 
 function parseCookbookCookies(cookieHeader) {
@@ -431,12 +435,17 @@ async function handleCookbookAccessStatus(request, env) {
   const cookies = parseCookbookCookies(request.headers.get('Cookie'));
   const parsed = await verifyCookbookToken(env && env.DHR_DELIVERY_SECRET, cookies[COOKBOOK_COOKIE_NAME]);
   if (!parsed) {
-    return new Response(JSON.stringify({ main: false, bump: false }), {
+    return new Response(JSON.stringify({ main: false, bump: false, upsell: false, downsell: false }), {
       status: 403,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
     });
   }
-  return new Response(JSON.stringify({ main: Boolean(parsed.mask & 1), bump: Boolean(parsed.mask & 2) }), {
+  return new Response(JSON.stringify({
+    main: Boolean(parsed.mask & 1),
+    bump: Boolean(parsed.mask & 2),
+    upsell: Boolean(parsed.mask & 4),
+    downsell: Boolean(parsed.mask & 8)
+  }), {
     status: 200,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
   });
@@ -459,6 +468,8 @@ async function fetchStripeSessionMask(env, sessionId) {
       const prodId = typeof prod === 'string' ? prod : (prod && prod.id) || '';
       if (prodId === COOKBOOK_MAIN_PROD) mask |= 1;
       if (prodId === COOKBOOK_BUMP_PROD) mask |= 2;
+      if (prodId === COOKBOOK_UPSELL_PROD) mask |= 4;
+      if (prodId === COOKBOOK_DOWNSELL_PROD) mask |= 8;
     }
     return mask;
   } catch {

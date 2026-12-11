@@ -22,6 +22,12 @@
     pintrk('load', '2613505577093');
     pintrk('page');
   </script>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2044686902883181');
+    fbq('track', 'PageView');
+  </script>
   <meta name="p:domain_verify" content="f8027f14b8587a2f549f0d732aee4eb3"/>
   <meta name="google-site-verification" content="Ih8x_kaPf1GY6a-zmdo429ySG7ha7PmzStUR5dxe4nM"/>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -155,20 +161,70 @@
     </div>
   </section>
 
+  <section id="upsell-card" class="bump-box">
+    <div id="upsell-locked">
+      <span class="pill">Optional Upgrade &bull; Complete Print System ($5.90)</span>
+      <h2 style="font-size:1.35rem;margin:4px 0 8px">Add the Print &amp; Binder Edition (Cover, Spine, Dividers &amp; Print Checklist)</h2>
+      <p style="color:var(--muted);margin:0 0 16px;font-size:.94rem">Turn your kitchen collection into a keepsake binder with matching US Letter cover, 2&quot; &amp; 3&quot; binder spines, category divider tabs, and print-shop checklist — only <strong>$5.90 one-time</strong>.</p>
+      <a class="btn terra" href="https://buy.stripe.com/cNi4gA0Fj6qz2RH6j22sM0E">Unlock Print &amp; Binder Edition ($5.90) &rarr;</a>
+    </div>
+    <div id="upsell-unlocked" style="display:none">
+      <span class="pill" style="color:var(--forest)">Print Edition Unlocked &bull; 14 Pages (Print-Ready)</span>
+      <h2 style="font-size:1.35rem;margin:4px 0 8px">Print &amp; Binder Edition (Cover, Spine &amp; Dividers)</h2>
+      <p style="color:var(--muted);margin:0 0 16px;font-size:.94rem">Your complete print-ready binder kit is unlocked and ready for download.</p>
+      <a class="btn" href="/cookbook/files/upsell-print-binder-edition.pdf" download="Print_And_Binder_Edition_Set.pdf">Download Print &amp; Binder PDF &darr;</a>
+    </div>
+  </section>
+
+  <section id="downsell-card" class="bump-box">
+    <div id="downsell-locked">
+      <span class="pill">Optional Upgrade &bull; 100 Recipe Card Deck ($6.90)</span>
+      <h2 style="font-size:1.35rem;margin:4px 0 8px">Add the 100 Recipe Card Deck (4&times;6&quot; Cards + Printable Storage Box)</h2>
+      <p style="color:var(--muted);margin:0 0 16px;font-size:.94rem">100 hand-picked 4&times;6&quot; kitchen recipe cards plus a custom fold-and-glue countertop storage box template — only <strong>$6.90 one-time</strong>.</p>
+      <a class="btn terra" href="https://buy.stripe.com/aFadRaco16qzbodfTC2sM0F">Unlock 100-Card Deck ($6.90) &rarr;</a>
+    </div>
+    <div id="downsell-unlocked" style="display:none">
+      <span class="pill" style="color:var(--forest)">Deck Unlocked &bull; 52 Pages (4&times;6&quot; + Box Template)</span>
+      <h2 style="font-size:1.35rem;margin:4px 0 8px">100 Recipe Card Deck &amp; Storage Box</h2>
+      <p style="color:var(--muted);margin:0 0 16px;font-size:.94rem">Your 100-card printable deck and storage box kit are unlocked for instant download.</p>
+      <a class="btn" href="/cookbook/files/downsell-100-recipe-card-deck.pdf" download="100_Recipe_Card_Deck_4x6_Printable.pdf">Download 100-Card Deck PDF &darr;</a>
+    </div>
+  </section>
+
   <script>
     (function() {
+      var params = new URLSearchParams(window.location.search);
+      var addon = params.get('addon');
+      var sid = params.get('session_id') || '';
+      var orderVal = addon === 'binder' ? 5.90 : addon === 'deck' ? 6.90 : 9.90;
       if (window.pintrk) {
-        try { pintrk('track', 'checkout', { value: 9.90, currency: 'USD' }); } catch(e) {}
+        try { pintrk('track', 'checkout', { value: orderVal, currency: 'USD' }); } catch(e) {}
+      }
+      if (window.fbq) {
+        try {
+          if (sid) {
+            fbq('track', 'Purchase', { value: orderVal, currency: 'USD' }, { eventID: sid });
+          } else {
+            fbq('track', 'Purchase', { value: orderVal, currency: 'USD' });
+          }
+        } catch(e) {}
+      }
+      function unlockModule(cardId, lockedId, unlockedId) {
+        var card = document.getElementById(cardId);
+        if (!card) return;
+        card.classList.add('unlocked');
+        var lockedEl = document.getElementById(lockedId);
+        var unlockedEl = document.getElementById(unlockedId);
+        if (lockedEl) lockedEl.style.display = 'none';
+        if (unlockedEl) unlockedEl.style.display = 'block';
       }
       fetch('/cookbook/access-status', { credentials: 'same-origin' })
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(data) {
-          if (data && data.bump) {
-            var card = document.getElementById('bump-card');
-            card.classList.add('unlocked');
-            document.getElementById('bump-locked').style.display = 'none';
-            document.getElementById('bump-unlocked').style.display = 'block';
-          }
+          if (!data) return;
+          if (data.bump) unlockModule('bump-card', 'bump-locked', 'bump-unlocked');
+          if (data.upsell) unlockModule('upsell-card', 'upsell-locked', 'upsell-unlocked');
+          if (data.downsell) unlockModule('downsell-card', 'downsell-locked', 'downsell-unlocked');
         })
         .catch(function() {});
     })();

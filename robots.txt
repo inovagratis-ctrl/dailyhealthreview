@@ -4,6 +4,7 @@ Disallow: /go/
 Disallow: /protocol
 Disallow: /apothecary
 Disallow: /somatic
+Allow: /cleansesana-review/$
 Disallow: /cleanse
 Disallow: /heart
 Disallow: /arteries
