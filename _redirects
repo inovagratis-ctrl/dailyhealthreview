@@ -1,3 +1,84 @@
+# --- Showcase to Offers 301 Redirects ---
+/showcase/advanced-amino/ /offers/advanced-amino/ 301
+/showcase/advanced-amino /offers/advanced-amino/ 301
+/showcase/advanced-collagen/ /offers/advanced-collagen/ 301
+/showcase/advanced-collagen /offers/advanced-collagen/ 301
+/showcase/advanced-joint/ /offers/advanced-joint/ 301
+/showcase/advanced-joint /offers/advanced-joint/ 301
+/showcase/advanced-memory/ /offers/advanced-memory/ 301
+/showcase/advanced-memory /offers/advanced-memory/ 301
+/showcase/all-day-slimming-tea/ /offers/all-day-slimming-tea/ 301
+/showcase/all-day-slimming-tea /offers/all-day-slimming-tea/ 301
+/showcase/audifort/ /offers/audifort/ 301
+/showcase/audifort /offers/audifort/ 301
+/showcase/cardioslim/ /offers/cardioslim-tea/ 301
+/showcase/cardioslim /offers/cardioslim-tea/ 301
+/showcase/circo2/ /offers/circo2/ 301
+/showcase/circo2 /offers/circo2/ 301
+/showcase/cleansesana/ /offers/cleansesana/ 301
+/showcase/cleansesana /offers/cleansesana/ 301
+/showcase/corevital/ /offers/corevital-burn/ 301
+/showcase/corevital /offers/corevital-burn/ 301
+/showcase/dentabiome/ /offers/dentabiome/ 301
+/showcase/dentabiome /offers/dentabiome/ 301
+/showcase/femicore/ /offers/femicore/ 301
+/showcase/femicore /offers/femicore/ 301
+/showcase/fimavyn/ /offers/fimavyn/ 301
+/showcase/fimavyn /offers/fimavyn/ 301
+/showcase/glucotrust/ /offers/glucotrust/ 301
+/showcase/glucotrust /offers/glucotrust/ 301
+/showcase/index.html/ /offers/index.html/ 301
+/showcase/index.html /offers/index.html/ 301
+/showcase/java-burn/ /offers/java-burn/ 301
+/showcase/java-burn /offers/java-burn/ 301
+/showcase/joint-eternal/ /offers/joint-eternal/ 301
+/showcase/joint-eternal /offers/joint-eternal/ 301
+/showcase/jointgenesis/ /offers/joint-genesis/ 301
+/showcase/jointgenesis /offers/joint-genesis/ 301
+/showcase/kerassentials/ /offers/kerassentials/ 301
+/showcase/kerassentials /offers/kerassentials/ 301
+/showcase/ketosana/ /offers/ketosana/ 301
+/showcase/ketosana /offers/ketosana/ 301
+/showcase/lignesana/ /offers/offers/ 301
+/showcase/lignesana /offers/offers/ 301
+/showcase/livpure/ /offers/liv-pure/ 301
+/showcase/livpure /offers/liv-pure/ 301
+/showcase/lymphtonic/ /offers/lymphtonic/ 301
+/showcase/lymphtonic /offers/lymphtonic/ 301
+/showcase/metanail/ /offers/metanail/ 301
+/showcase/metanail /offers/metanail/ 301
+/showcase/nagano-tonic/ /offers/nagano-lean-body-tonic/ 301
+/showcase/nagano-tonic /offers/nagano-lean-body-tonic/ 301
+/showcase/nanodefense/ /offers/nanodefense-pro/ 301
+/showcase/nanodefense /offers/nanodefense-pro/ 301
+/showcase/neotonics/ /offers/neotonics/ 301
+/showcase/neotonics /offers/neotonics/ 301
+/showcase/neurovera/ /offers/neurovera/ 301
+/showcase/neurovera /offers/neurovera/ 301
+/showcase/nitricboost/ /offers/nitric-boost/ 301
+/showcase/nitricboost /offers/nitric-boost/ 301
+/showcase/phytomem/ /offers/phytomem/ 301
+/showcase/phytomem /offers/phytomem/ 301
+/showcase/primebiome/ /offers/primebiome/ 301
+/showcase/primebiome /offers/primebiome/ 301
+/showcase/prodentim/ /offers/prodentim/ 301
+/showcase/prodentim /offers/prodentim/ 301
+/showcase/prostavive/ /offers/prostavive/ 301
+/showcase/prostavive /offers/prostavive/ 301
+/showcase/spartamax/ /offers/spartamax/ 301
+/showcase/spartamax /offers/spartamax/ 301
+/showcase/sugar-defender/ /offers/sugar-defender/ 301
+/showcase/sugar-defender /offers/sugar-defender/ 301
+/showcase/synaptigen/ /offers/synaptigen/ 301
+/showcase/synaptigen /offers/synaptigen/ 301
+/showcase/synevra/ /offers/synevra/ 301
+/showcase/synevra /offers/synevra/ 301
+/showcase/visiflora/ /offers/visiflora/ 301
+/showcase/visiflora /offers/visiflora/ 301
+/showcase/yusleep/ /offers/yusleep/ 301
+/showcase/yusleep /offers/yusleep/ 301
+
+# --- Other Redirects ---
 /go/advanced-joint https://www.advancedbionutritionals.com/DS24/Advanced-Joint/Beat-Joint-Pain-With-Cucumbers.htm#aff=eusimar72 302
 /go/nervogen https://thenervogen.com/text.php?aff_id=52706&subid=dhr 302
 /go/nervogen-pro https://thenervogen.com/text.php?aff_id=52706&subid=dhr 302
@@ -27,7 +108,6 @@
 /go/nervecalm https://getnervecalm.com/dtc/?aff_id=276314&subid=dhr 302
 # Cloudflare Pages Redirects Configuration
 # Optimized for Google Search Console (Zero Redirection Loops, Direct Canonical 301s)
-
 # Whop Digital Products & Checkout Bridges (Temporary 302)
 /protocol https://whop.com/dailyhealthreviewus/cell-renewal-protocol 302
 /apothecary https://whop.com/checkout/plan_TQUatv6T9pQQU 302
@@ -45,7 +125,6 @@
 /go/arteries https://whop.com/checkout/plan_R3KhepBcIF5ue 302
 /claire/protocol https://whop.com/dailyhealthreviewus/cell-renewal-protocol 302
 /go/protocol https://whop.com/dailyhealthreviewus/cell-renewal-protocol 302
-
 # BuyGoods Offers
 /go/aquasculpt https://getaquasculpt.com/video/?aff_id=911830&subid=dhr 302
 /aquasculpt https://getaquasculpt.com/video/?aff_id=911830&subid=dhr 302
@@ -57,7 +136,6 @@
 /go/livarix https://www.trylivarix.com/dtc?aff_id=2330&subid=dhr 302
 /livarix https://www.trylivarix.com/dtc?aff_id=2330&subid=dhr 302
 /livarix-dtc https://www.trylivarix.com/dtc?aff_id=2330&subid=dhr 302
-
 # Affiliate Links (/go/...) Bridge Redirects (302)
 /go/lymphtonic https://19a86z9ovajqhs57bex45l0flv.hop.clickbank.net 302
 /go/audifort https://6f9834zioammkt802al5tm4pf5.hop.clickbank.net 302
@@ -135,12 +213,10 @@
 /go/nitric-boost https://trynitricboost.me/t2/dtc?aff_id=158314&subid=dhr 302
 /go/livpure https://00bb409gwihe9v8cnuxlxzcu4l.hop.clickbank.net 302
 /go/dentabiome https://671272-iwcbjcy41kk86g4thhf.hop.clickbank.net 302
-
 # Legacy Root Files Permanent Redirects (301) to Canonical Slugs with Trailing Slash
 /01_Pagina_Inicial_Portal_Home.html / 301
 /02_Artigo_1_Elixir_7_Segundos.html /morning-routine/ 301
 /03_Artigo_2_Nagano_Completo_Com_Fotos.html /nagano-tonic-review/ 301
-
 # Legacy Articles Directory Redirects (301)
 /articles/02_Artigo_1_Elixir_7_Segundos.html /morning-routine/ 301
 /articles/02_Artigo_1_Elixir_7_Segundos /morning-routine/ 301
@@ -154,7 +230,6 @@
 /articles/yusleep-deep-sleep-report /yusleep-deep-rest-report/ 301
 /sugar-defender-report /sugar-defender-guide/ 301
 /yusleep-report /yusleep-deep-rest-report/ 301
-
 # Legacy Report Slugs Renamed (301)
 /primebiome-report /primebiome-gut-skin-axis-report/ 301
 /kerassentials-fungus-report /kerassentials-nail-fungus-report/ 301
@@ -171,7 +246,6 @@
 /author/ /authors/ 301
 /author/* /authors/ 301
 /claire/teeth-reset /claire/oral-microbiome-teeth-reset/ 301
-
 # Legal Pages Legacy Redirects (301) directly to Canonical Trailing Slash
 /legal/privacy-policy.html /privacy/ 301
 /legal/privacy-policy /privacy/ 301
@@ -182,7 +256,6 @@
 /privacy-policy/* /privacy/ 301
 /disclaimer/privacy-policy.html /privacy/ 301
 /terms/privacy-policy.html /privacy/ 301
-
 /legal/terms-of-service.html /terms/ 301
 /legal/terms-of-service /terms/ 301
 /legal/terms-of-service/ /terms/ 301
@@ -192,7 +265,6 @@
 /terms-of-service/* /terms/ 301
 /disclaimer/terms-of-service.html /terms/ 301
 /privacy/terms-of-service.html /terms/ 301
-
 /legal/affiliate-disclosure.html /disclosure/ 301
 /legal/affiliate-disclosure /disclosure/ 301
 /legal/affiliate-disclosure/ /disclosure/ 301
@@ -202,7 +274,6 @@
 /affiliate-disclosure/* /disclosure/ 301
 /disclaimer/affiliate-disclosure.html /disclosure/ 301
 /privacy/affiliate-disclosure.html /disclosure/ 301
-
 /legal/fda-disclaimer.html /disclaimer/ 301
 /legal/fda-disclaimer /disclaimer/ 301
 /legal/fda-disclaimer/ /disclaimer/ 301
@@ -210,17 +281,14 @@
 /fda-disclaimer /disclaimer/ 301
 /fda-disclaimer/ /disclaimer/ 301
 /fda-disclaimer/* /disclaimer/ 301
-
 /legal/contact.html /contact/ 301
 /legal/contact /contact/ 301
 /contact.html /contact/ 301
-
 # Claire Evans Official Boutique & Shop (/shop/)
 /claire/shop /shop/ 301
 /claire/shop/ /shop/ 301
 /boutique /shop/ 301
 /boutique/ /shop/ 301
-
 # Product 15: The 10-Minute Somatic Calm Coloring Ritual (Claire Evans)
 /coloring /shop/somatic-calm-coloring-book 301
 /coloring/ /shop/somatic-calm-coloring-book 301
@@ -228,7 +296,6 @@
 /claire-coloring /shop/somatic-calm-coloring-book 301
 /go/coloring https://ko-fi.com/s/a7f796f83f 302
 /buy/coloring https://ko-fi.com/s/a7f796f83f 302
-
 # Product 16: 30 Days of Creativity and Self-Care (Workbook)
 /creativity /shop/creativity-and-self-care/ 301
 /creativity/ /shop/creativity-and-self-care/ 301
@@ -239,7 +306,6 @@
 /buy/creativity https://ko-fi.com/s/96ba770dd8 302
 /go/self-care https://ko-fi.com/s/96ba770dd8 302
 /buy/self-care https://ko-fi.com/s/96ba770dd8 302
-
 # Product 17: The 30-Day Evening Peace & Sleep Sanctuary Journal (Claire Evans)
 /sleep /shop/evening-peace/ 301
 /sleep/ /shop/evening-peace/ 301
@@ -250,7 +316,6 @@
 /buy/sleep https://ko-fi.com/s/29926b474d 302
 /go/evening-peace https://ko-fi.com/s/29926b474d 302
 /buy/evening-peace https://ko-fi.com/s/29926b474d 302
-
 # Canonical 301 Redirects from Legacy Reports & Secrets to Master Reviews (Trailing Slash Safe)
 /advanced-amino-formula-report /advanced-amino-review/ 301
 /advanced-amino-formula-report/ /advanced-amino-review/ 301
@@ -495,83 +560,4 @@
 /go/glucosana-de https://myglucosana.com/glucosana-pdp-fe?aff=eusimar72&cam=dhr 302
 /go/glucosana-de-vsl https://myglucosana.com/glucosana-vsl-fe?aff=eusimar72&cam=dhr 302
 /go/glucosana-fr https://myglucosana.com/fr/glucosana-pdp-fe?aff=eusimar72&cam=dhr 302
-
 # --- Showcase to Offers 301 Redirects ---
-/showcase/advanced-amino/ /offers/advanced-amino/ 301
-/showcase/advanced-amino /offers/advanced-amino/ 301
-/showcase/advanced-collagen/ /offers/advanced-collagen/ 301
-/showcase/advanced-collagen /offers/advanced-collagen/ 301
-/showcase/advanced-joint/ /offers/advanced-joint/ 301
-/showcase/advanced-joint /offers/advanced-joint/ 301
-/showcase/advanced-memory/ /offers/advanced-memory/ 301
-/showcase/advanced-memory /offers/advanced-memory/ 301
-/showcase/all-day-slimming-tea/ /offers/all-day-slimming-tea/ 301
-/showcase/all-day-slimming-tea /offers/all-day-slimming-tea/ 301
-/showcase/audifort/ /offers/audifort/ 301
-/showcase/audifort /offers/audifort/ 301
-/showcase/cardioslim/ /offers/cardioslim-tea/ 301
-/showcase/cardioslim /offers/cardioslim-tea/ 301
-/showcase/circo2/ /offers/circo2/ 301
-/showcase/circo2 /offers/circo2/ 301
-/showcase/cleansesana/ /offers/cleansesana/ 301
-/showcase/cleansesana /offers/cleansesana/ 301
-/showcase/corevital/ /offers/corevital-burn/ 301
-/showcase/corevital /offers/corevital-burn/ 301
-/showcase/dentabiome/ /offers/dentabiome/ 301
-/showcase/dentabiome /offers/dentabiome/ 301
-/showcase/femicore/ /offers/femicore/ 301
-/showcase/femicore /offers/femicore/ 301
-/showcase/fimavyn/ /offers/fimavyn/ 301
-/showcase/fimavyn /offers/fimavyn/ 301
-/showcase/glucotrust/ /offers/glucotrust/ 301
-/showcase/glucotrust /offers/glucotrust/ 301
-/showcase/index.html/ /offers/index.html/ 301
-/showcase/index.html /offers/index.html/ 301
-/showcase/java-burn/ /offers/java-burn/ 301
-/showcase/java-burn /offers/java-burn/ 301
-/showcase/joint-eternal/ /offers/joint-eternal/ 301
-/showcase/joint-eternal /offers/joint-eternal/ 301
-/showcase/jointgenesis/ /offers/joint-genesis/ 301
-/showcase/jointgenesis /offers/joint-genesis/ 301
-/showcase/kerassentials/ /offers/kerassentials/ 301
-/showcase/kerassentials /offers/kerassentials/ 301
-/showcase/ketosana/ /offers/ketosana/ 301
-/showcase/ketosana /offers/ketosana/ 301
-/showcase/lignesana/ /offers/offers/ 301
-/showcase/lignesana /offers/offers/ 301
-/showcase/livpure/ /offers/liv-pure/ 301
-/showcase/livpure /offers/liv-pure/ 301
-/showcase/lymphtonic/ /offers/lymphtonic/ 301
-/showcase/lymphtonic /offers/lymphtonic/ 301
-/showcase/metanail/ /offers/metanail/ 301
-/showcase/metanail /offers/metanail/ 301
-/showcase/nagano-tonic/ /offers/nagano-lean-body-tonic/ 301
-/showcase/nagano-tonic /offers/nagano-lean-body-tonic/ 301
-/showcase/nanodefense/ /offers/nanodefense-pro/ 301
-/showcase/nanodefense /offers/nanodefense-pro/ 301
-/showcase/neotonics/ /offers/neotonics/ 301
-/showcase/neotonics /offers/neotonics/ 301
-/showcase/neurovera/ /offers/neurovera/ 301
-/showcase/neurovera /offers/neurovera/ 301
-/showcase/nitricboost/ /offers/nitric-boost/ 301
-/showcase/nitricboost /offers/nitric-boost/ 301
-/showcase/phytomem/ /offers/phytomem/ 301
-/showcase/phytomem /offers/phytomem/ 301
-/showcase/primebiome/ /offers/primebiome/ 301
-/showcase/primebiome /offers/primebiome/ 301
-/showcase/prodentim/ /offers/prodentim/ 301
-/showcase/prodentim /offers/prodentim/ 301
-/showcase/prostavive/ /offers/prostavive/ 301
-/showcase/prostavive /offers/prostavive/ 301
-/showcase/spartamax/ /offers/spartamax/ 301
-/showcase/spartamax /offers/spartamax/ 301
-/showcase/sugar-defender/ /offers/sugar-defender/ 301
-/showcase/sugar-defender /offers/sugar-defender/ 301
-/showcase/synaptigen/ /offers/synaptigen/ 301
-/showcase/synaptigen /offers/synaptigen/ 301
-/showcase/synevra/ /offers/synevra/ 301
-/showcase/synevra /offers/synevra/ 301
-/showcase/visiflora/ /offers/visiflora/ 301
-/showcase/visiflora /offers/visiflora/ 301
-/showcase/yusleep/ /offers/yusleep/ 301
-/showcase/yusleep /offers/yusleep/ 301
