@@ -226,6 +226,9 @@ const REDIRECTS_302 = {
   "/go/neotonics": "https://1adc598rkgejfr0fleuao7jm4c.hop.clickbank.net",
   "/go/phytomem": "https://c25f303qn6ign-5duwwht5-s57.hop.clickbank.net",
   "/go/glucotrust": "https://getglucotrust.me/dtc/?aff_id=415194&subid=dhr",
+  "/go/femipro": "https://thefemipro.com/text.php?aff_id=43134",
+  "/go/provadent": "https://bd1bd32ltbjhjp1mzl33tb-p9b.hop.clickbank.net",
+  "/go/igenics": "https://e17d4azgngdp9r7hp6lhl2v6sr.hop.clickbank.net",
   "/go/visiflora": "https://51062z5fucqiis5oqcr2mm151a.hop.clickbank.net",
   "/go/circo2": "https://www.digistore24.com/redir/538693/eusimar72/",
   "/go/memory": "https://www.digistore24.com/redir/599473/eusimar72/",
@@ -301,6 +304,32 @@ const REDIRECTS_302 = {
   "/buy/evening-peace": "https://ko-fi.com/s/29926b474d"
 };
 
+const affiliateOfferPaths = Object.keys(REDIRECTS_302).filter(path =>
+  path.startsWith('/go/') && !REDIRECTS_302[path].startsWith('https://ko-fi.com/')
+);
+
+const affiliateOfferTracking = `<script>
+  (() => {
+    const offerPaths = new Set(${JSON.stringify(affiliateOfferPaths)});
+    function trackOffer(event) {
+      const link = event.target.closest?.('a[href]');
+      if (!link || typeof window.gtag !== 'function') return;
+      const destination = new URL(link.href);
+      const path = destination.pathname.replace(/\\/+$/, '');
+      if (destination.origin !== location.origin || !offerPaths.has(path)) return;
+      window.gtag('event', 'affiliate_offer_click', {
+        send_to: 'G-BE7PQXFY9F',
+        offer_path: path,
+        link_url: destination.origin + path
+      });
+    }
+    document.addEventListener('click', trackOffer, true);
+    document.addEventListener('auxclick', event => {
+      if (event.button === 1) trackOffer(event);
+    }, true);
+  })();
+</script>`;
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -337,8 +366,14 @@ export async function onRequest(context) {
     return handleCookbookProtectedFile(context.request, context.env, path.slice('/cookbook/files/'.length));
   }
 
-  // 3. Fallthrough to static asset
-  return context.next();
+  const response = await context.next();
+  if (url.hostname !== 'dailyhealthreviewus.com' || response.status !== 200 ||
+      !response.headers.get('Content-Type')?.includes('text/html')) {
+    return response;
+  }
+  return new HTMLRewriter()
+    .on('body', { element: body => body.append(affiliateOfferTracking, { html: true }) })
+    .transform(response);
 }
 
 const COOKBOOK_MAIN_PROD = 'prod_VkJFygJEbRN9SZ';
