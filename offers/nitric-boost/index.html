@@ -53,15 +53,20 @@
     html, body { overflow-x: hidden; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1f2937; background-color: #ffffff; }
     .font-display { font-family: 'Montserrat', system-ui, sans-serif; }
     .btn-yellow-cta {
-      background: linear-gradient(180deg, #ffe23b 0%, #ffc400 100%);
-      border: 2px solid #e0a800; color: #111827;
-      box-shadow: 0 10px 25px -5px rgba(255, 196, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.65);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      background: #185340;
+      border: 2px solid transparent;
+      color: #ffffff;
+      transition: background-color 0.16s ease;
     }
     .btn-yellow-cta:hover {
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 14px 30px -5px rgba(255, 196, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.8);
-      filter: brightness(1.03);
+      background: #103c2e;
+    }
+    .btn-yellow-cta:focus-visible {
+      outline: 3px solid #185340;
+      outline-offset: 3px;
+    }
+    #pricing-top {
+      scroll-margin-top: 6rem;
     }
     .teal-band { background: linear-gradient(135deg, #22b3aa 0%, #158981 100%); }
     .royal-band { background: linear-gradient(135deg, #0d58bd 0%, #063578 100%); }
@@ -251,8 +256,8 @@
           <span class="block text-[10px] font-semibold text-slate-500 tracking-wide">Consumer Price &amp; Label Check</span>
         </div>
         <a href="#pricing-top" class="btn-yellow-cta font-display font-black text-xs sm:text-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-full uppercase tracking-wide whitespace-nowrap shrink-0">
-          <span class="sm:hidden">SEE OFFER &rarr;</span>
-          <span class="hidden sm:inline">CHECK OFFICIAL OFFER &rarr;</span>
+          <span class="sm:hidden">BUNDLES &rarr;</span>
+          <span class="hidden sm:inline">COMPARE BUNDLES &rarr;</span>
         </a>
       </div>
     </div>
@@ -263,80 +268,33 @@
     <strong class="text-slate-900">Reader Transparency Disclosure:</strong> Daily Health Review provides independent evaluations supported by research. When you buy through our links, we may earn an affiliate commission at zero additional cost to you. (<a href="/disclosure/" class="underline hover:text-slate-900 font-semibold">Full Disclosure</a>)
   </div>
 
-  <!-- 2. HERO SECTION -->
-  <section class="bg-gradient-to-b from-teal-50/50 via-white to-white pt-8 pb-12 sm:pt-12 sm:pb-14">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 border border-red-200 text-coral font-extrabold text-xs sm:text-sm uppercase tracking-wider mb-4 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-coral animate-ping"></span>
-        <span>Nitric Oxide &amp; Male Stamina Powder</span>
-      </div>
-
-      <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-[50px] text-coral leading-[1.1] tracking-tight">
-        Independent Offer Summary &ndash; Nitric Boost Ultra™
-      </h1>
-      <h2 class="font-display font-extrabold text-xl sm:text-3xl text-tealbrand-dark mt-3">
-        From <span class="underline decoration-ctayellow decoration-4 underline-offset-4 text-slate-900">$49 / jar</span> &bull; Save Up to $900 + 60-Day Guarantee
-      </h2>
-
-      <p class="text-base sm:text-xl text-slate-700 font-medium max-w-3xl mx-auto mt-4 leading-relaxed">
-        An independent breakdown of Nitric Boost Ultra™ — a daily drinkable nitric oxide powder featuring Beet Root, L-Arginine, L-Citrulline, Horny Goat Weed, and Ginkgo Biloba.
-      </p>
-
-      <div class="inline-flex flex-wrap items-center justify-center gap-2 mt-4 bg-emerald-50 border border-emerald-200 rounded-full px-4 py-1.5">
-        <span class="text-xs sm:text-sm font-bold text-tealbrand-dark">&#10003; Backed by the Manufacturer&rsquo;s 60-Day Money-Back Guarantee</span>
-      </div>
-
-      <!-- Product Showcase Card -->
-      <div class="mt-8 relative max-w-3xl mx-auto bg-white rounded-3xl border-2 border-tealbrand/25 shadow-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-center gap-8">
-        <div class="shrink-0 flex items-center justify-center">
-          <img src="/Imagens_Oficiais/nitric_boost_bottle.png" alt="Nitric Boost Ultra™" class="max-h-60 w-auto object-contain drop-shadow-xl" />
-        </div>
-
-        <div class="text-left space-y-3 max-w-sm">
-          <div class="inline-block px-3 py-1 rounded-lg bg-royal text-white font-display font-extrabold text-xs uppercase tracking-wider">
-            Official Rate: From $49 / jar
-          </div>
-          <p class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-snug">
-            Nitric Boost Ultra™ &mdash; Bundle Summary &amp; Ingredient Overview
-          </p>
-          <ul class="text-sm text-slate-700 space-y-1.5 font-medium">
-            <li class="flex items-center gap-2"><span class="text-tealbrand font-black">&#10003;</span> Drinkable powder format for rapid mixing</li>
-            <li class="flex items-center gap-2"><span class="text-tealbrand font-black">&#10003;</span> Free US shipping &amp; 2 bonuses on 3 &amp; 6 jar bundles</li>
-            <li class="flex items-center gap-2"><span class="text-tealbrand font-black">&#10003;</span> 60-Day Manufacturer Guarantee</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mt-8">
-        <a href="#pricing-top" class="btn-yellow-cta inline-block font-display font-black text-base sm:text-xl px-8 sm:px-12 py-4 sm:py-5 rounded-2xl uppercase tracking-wide">
-          VIEW OFFICIAL BUNDLE OPTIONS &rarr;
-        </a>
-        <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-3">
-          One-time purchase option &bull; Processed via BuyGoods &bull; 60-day money-back guarantee
+  <!-- 2. OFFER SUMMARY -->
+  <section class="bg-[#f8f5ec] border-b border-[#dedacf] py-7 sm:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-4 md:gap-x-12 md:gap-y-0 md:items-center">
+      <div>
+        <p class="text-sm font-bold text-[#185340] mb-2">Daily Health Review</p>
+        <h1 class="font-serif font-bold text-3xl sm:text-5xl text-[#142d29] leading-tight">
+          Nitric Boost Ultra™: Price &amp; Bundle Guide
+        </h1>
+        <p class="text-sm sm:text-base text-slate-700 mt-3">
+          Compare bundle totals, U.S. shipping and the seller&rsquo;s return terms.
         </p>
       </div>
 
-      <!-- Certifications Strip -->
-      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-center gap-2.5">
-          <span class="w-9 h-9 rounded-full bg-teal-50 text-tealbrand-dark flex items-center justify-center font-black text-sm border border-tealbrand/30">GMP</span>
-          <span class="text-xs sm:text-sm font-bold text-slate-800 text-left leading-tight">GMP Certified<br><span class="text-[11px] font-normal text-slate-500">Quality Assured</span></span>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-center gap-2.5">
-          <span class="w-9 h-9 rounded-full bg-blue-50 text-royal flex items-center justify-center font-black text-xs border border-royal/30">USA</span>
-          <span class="text-xs sm:text-sm font-bold text-slate-800 text-left leading-tight">Made in USA<br><span class="text-[11px] font-normal text-slate-500">FDA-Registered Lab</span></span>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-center gap-2.5">
-          <span class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center font-black text-sm border border-emerald-300">100%</span>
-          <span class="text-xs sm:text-sm font-bold text-slate-800 text-left leading-tight">Natural Blend<br><span class="text-[11px] font-normal text-slate-500">Non-GMO Formula</span></span>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-center gap-2.5">
-          <span class="w-9 h-9 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center font-black text-xs border border-amber-300">60d</span>
-          <span class="text-xs sm:text-sm font-bold text-slate-800 text-left leading-tight">Money Back<br><span class="text-[11px] font-normal text-slate-500">Full Guarantee</span></span>
-        </div>
-      </div>
+      <figure class="bg-white rounded-2xl border border-[#dedacf] px-4 py-3 flex justify-center items-center min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 md:py-8">
+        <img src="/Imagens_Oficiais/nitric_boost_bottle.png" alt="Nitric Boost Ultra™" class="max-h-60 w-auto object-contain drop-shadow-xl" />
+      </figure>
 
+      <div class="md:col-start-1 md:mt-5">
+        <p class="text-lg sm:text-xl font-bold text-[#142d29]">$294 total for 6 jars</p>
+        <p class="text-sm text-slate-700 mt-1">$49.00 per jar &middot; Free U.S. shipping listed</p>
+        <a href="#pricing-top" class="btn-yellow-cta inline-block font-bold px-6 py-3 rounded-xl mt-4">
+          Compare Bundle Prices &rarr;
+        </a>
+        <p class="text-xs text-slate-600 mt-2">
+          Confirm current prices, shipping and return terms with the seller.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -879,7 +837,7 @@
       <p class="text-[11px] font-bold text-ctayellow truncate">From $49/jar &bull; 60-Day Guarantee</p>
     </div>
     <a href="#pricing-top" class="btn-yellow-cta font-display font-black text-xs px-4 py-2.5 rounded-xl uppercase shrink-0">
-      SEE OFFER &rarr;
+      BUNDLES &rarr;
     </a>
   </div>
 
