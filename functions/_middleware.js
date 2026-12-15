@@ -332,6 +332,33 @@ const affiliateOfferTracking = `<script>
   })();
 </script>`;
 
+// Some French pages pass through a translation layer before reaching the browser.
+const normalizeFrenchSpacing = `<script>
+  (() => {
+    const marker = String.fromCodePoint(0x2581);
+    const normalize = node => {
+      if (!node.parentElement?.closest('script, style, textarea, pre, code') && node.data.includes(marker)) {
+        node.data = node.data.replaceAll(marker, ' ');
+      }
+    };
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === 'characterData') normalize(record.target);
+        for (const node of record.addedNodes) {
+          if (node.nodeType === Node.TEXT_NODE) {
+            normalize(node);
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) normalize(walker.currentNode);
+          }
+        }
+      }
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('DOMContentLoaded', () => observer.disconnect(), { once: true });
+  })();
+</script>`;
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -392,9 +419,12 @@ export async function onRequest(context) {
       !response.headers.get('Content-Type')?.includes('text/html')) {
     return response;
   }
-  return new HTMLRewriter()
-    .on('body', { element: body => body.append(affiliateOfferTracking, { html: true }) })
-    .transform(response);
+  const rewriter = new HTMLRewriter()
+    .on('body', { element: body => body.append(affiliateOfferTracking, { html: true }) });
+  if (path.startsWith('/fr/')) {
+    rewriter.on('head', { element: head => head.prepend(normalizeFrenchSpacing, { html: true }) });
+  }
+  return rewriter.transform(response);
 }
 
 const COOKBOOK_MAIN_PROD = 'prod_VkJFygJEbRN9SZ';

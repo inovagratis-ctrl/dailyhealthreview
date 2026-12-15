@@ -31,33 +31,11 @@
   <meta name="description" content="Discover what your body needs after 40 to release midlife visceral tension, soothe cortisol spikes, and restore youthful cellular vitality with The Ageless Routine™ by Claire Evans.">
   <link rel="icon" type="image/png" href="/quiz/images/the_ageless_routine_badge_square.png">
   <link rel="apple-touch-icon" href="/quiz/images/the_ageless_routine_badge_square.png">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/quiz/quiz-compiled.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            linen: '#FBF9F5',
-            terracotta: '#C86D51',
-            terracottaDark: '#A85238',
-            olive: '#5A6855',
-            sand: '#F2ECE4',
-            charcoal: '#2D2825',
-            warmGray: '#7A726C',
-            cream: '#FFFDF9'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
 
   <style>
     * {
@@ -80,6 +58,9 @@
       -moz-font-feature-settings: "lnum" 1;
       -webkit-font-feature-settings: "lnum" 1;
       font-feature-settings: "lnum" 1;
+    }
+    #options-container[aria-busy="true"] {
+      min-height: 20rem;
     }
     .option-card {
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -136,7 +117,7 @@
       <!-- Brand & Avatar -->
       <a href="/quiz/" class="flex items-center space-x-2.5 group">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl overflow-hidden border border-amber-300/40 shadow-sm bg-[#1A2619] flex-shrink-0">
-          <img src="/quiz/images/the_ageless_routine_badge_square.webp" alt="The Ageless Routine App Icon" class="w-full h-full object-cover">
+          <img src="/quiz/images/the_ageless_routine_badge_square.webp" alt="The Ageless Routine App Icon" width="48" height="48" class="w-full h-full object-cover">
         </div>
         <div>
           <span class="block text-xs uppercase tracking-widest font-bold text-terracotta group-hover:text-charcoal transition-colors">THE AGELESS ROUTINE™</span>
@@ -204,7 +185,7 @@
       <div id="quiz-view">
         <!-- Claire Intro Banner -->
         <div class="mb-4 flex items-center space-x-3 p-3 bg-linen rounded-2xl border border-sand/80">
-          <img src="/quiz/images/Claire_Evans_Official_Kitchen_Portrait_4x3.webp" alt="Claire Evans" class="w-12 h-12 rounded-xl object-cover border border-amber-200/50 flex-shrink-0 shadow-xs">
+          <img src="/quiz/images/Claire_Evans_Official_Kitchen_Portrait_4x3.webp" alt="Claire Evans" width="48" height="48" class="w-12 h-12 rounded-xl object-cover border border-amber-200/50 flex-shrink-0 shadow-xs">
           <div>
             <div class="flex items-center space-x-1.5">
               <span class="text-xs font-bold text-charcoal">Claire Evans</span>
@@ -215,14 +196,14 @@
         </div>
 
         <h2 id="question-title" class="cormorant text-2xl sm:text-3xl font-bold text-charcoal leading-tight mb-2">
-          Loading assessment...
+          What is your current age bracket?
         </h2>
         <p id="question-subtitle" class="text-sm sm:text-[15px] text-stone-600 mb-6 leading-relaxed">
-          Select the option that best describes your daily experience.
+          Hormonal shifts, cellular turnover, and cortisol metabolism evolve through each midlife stage.
         </p>
 
         <!-- OPTIONS CONTAINER -->
-        <div id="options-container" class="space-y-3">
+        <div id="options-container" class="space-y-3" aria-busy="true">
           <!-- Dynamically injected -->
         </div>
       </div>
@@ -2171,6 +2152,7 @@
         `;
         container.appendChild(btn);
       });
+      container.removeAttribute('aria-busy');
     }
 
     // HANDLE OPTION CLICK
@@ -2474,12 +2456,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 // START ON LOAD
-    window.addEventListener('DOMContentLoaded', () => {
-      initDynamicTestimonials();
-      const initial = detectInitialLanguage();
-      setLanguage(initial);
-      setViewMode('expanded');
-    });
+    initDynamicTestimonials();
+    setLanguage(detectInitialLanguage());
+    setViewMode('expanded');
   </script>
 </body>
 </html>

@@ -262,3 +262,19 @@
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15) !important;
   color: #ffffff !important;
 }
+
+/* Translated review layout */
+main:has(> p.dhr-review-links) {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dhr-review-links + div > nav {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.dhr-review-links ~ .grid > * {
+  min-width: 0;
+}
