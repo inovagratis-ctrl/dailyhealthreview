@@ -336,10 +336,101 @@
     </div>
   </section>
 
-  <!-- Compact Meal & Cookbook Resource Strip directly above Catalog (preserves #rankings anchor without repeating the 4 goals) -->
-  <section id="rankings" class="scroll-mt-32 border-b border-slate-200 bg-slate-50 px-4 py-5 sm:px-6">
-    <div id="top-rankings" class="mx-auto max-w-5xl scroll-mt-32">
-      <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#dedacf] bg-white p-4 shadow-2xs sm:flex-row sm:items-center sm:p-5">
+  <!-- Buying Guides by Health Goal + Compact Cookbook Resource directly before Find a Product -->
+  <section id="rankings" class="scroll-mt-32 border-b border-slate-200 bg-slate-50 px-4 py-8 sm:px-6 sm:py-10">
+    <div id="top-rankings" class="mx-auto max-w-7xl scroll-mt-32">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-800">Buying Guides by Health Goal</span>
+          <h2 class="mt-1 font-serif text-2xl font-black text-slate-900 sm:text-3xl">Explore Evidence-Informed Buying Paths</h2>
+          <p class="mt-1 text-xs text-slate-600 sm:text-sm">Each guide explains what research supports, what to verify on supplement labels, and real package totals before ordering.</p>
+        </div>
+        <div class="flex items-center gap-4 text-sm font-bold">
+          <a href="/guides/" class="text-emerald-800 hover:underline">All Guides &rarr;</a>
+          <a href="#catalog" class="text-slate-700 hover:text-emerald-800 hover:underline">56-Product Catalog &darr;</a>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs transition hover:border-emerald-300 hover:shadow-sm">
+          <img src="/images/guides/sleep.jpg" alt="Evening routine and natural sleep protocol guide" width="600" height="300" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover">
+          <div class="flex flex-1 flex-col p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-indigo-800">
+              <span class="rounded bg-indigo-50 px-2 py-0.5">Sleep &amp; Rest</span>
+              <span class="text-slate-400">60-Day Audits</span>
+            </div>
+            <h3 class="mt-2 font-serif text-lg font-bold text-slate-900">Sleep &amp; Restorative Evening Routines</h3>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">
+              Compare circadian temperature habits, magnesium chelation, and non-habit botanical formulas side by side.
+            </p>
+            <div class="mt-4 flex flex-col gap-2">
+              <a href="/guides/natural-sleep-protocols/" onclick="if(typeof gtag==='function')gtag('event','goal_card_click',{goal:'sleep'})" class="rounded-xl bg-[#0e5e43] px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-[#09422f]">
+                Open Sleep Guide &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs transition hover:border-emerald-300 hover:shadow-sm">
+          <img src="/images/guides/joint-synovial.jpg" alt="Joint comfort, hyaluronic lubrication, and collagen guide" width="600" height="300" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover">
+          <div class="flex flex-1 flex-col p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+              <span class="rounded bg-amber-50 px-2 py-0.5">Joints &amp; Mobility</span>
+              <span class="text-slate-400">60–180 Day Terms</span>
+            </div>
+            <h3 class="mt-2 font-serif text-lg font-bold text-slate-900">Joint Mobility &amp; Connective Matrix</h3>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">
+              Review clinical peptide data, synovial matrix support, starter packs vs. 6-bottle totals, and refund terms.
+            </p>
+            <div class="mt-4 flex flex-col gap-2">
+              <a href="/guides/collagen-peptides-clinical-breakdown/" onclick="if(typeof gtag==='function')gtag('event','goal_card_click',{goal:'joints'})" class="rounded-xl bg-[#0e5e43] px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-[#09422f]">
+                Open Mobility Guide &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs transition hover:border-emerald-300 hover:shadow-sm">
+          <img src="/images/guides/gut-microbiome.jpg" alt="Digestive comfort and gut microbiome guide" width="600" height="300" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover">
+          <div class="flex flex-1 flex-col p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-teal-800">
+              <span class="rounded bg-teal-50 px-2 py-0.5">Digestive Health</span>
+              <span class="text-slate-400">Microbiome Checks</span>
+            </div>
+            <h3 class="mt-2 font-serif text-lg font-bold text-slate-900">Digestive &amp; Gut Microbiome Balance</h3>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">
+              Inspect soluble fiber, spore probiotic viability, soothing botanicals, and verified seller pricing options.
+            </p>
+            <div class="mt-4 flex flex-col gap-2">
+              <a href="/guides/digestive-gut-health/" onclick="if(typeof gtag==='function')gtag('event','goal_card_click',{goal:'digestive'})" class="rounded-xl bg-[#0e5e43] px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-[#09422f]">
+                Open Digestive Guide &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs transition hover:border-emerald-300 hover:shadow-sm">
+          <img src="/images/guides/berberine-metabolism.jpg" alt="Metabolic balance and blood sugar supplement label guide" width="600" height="300" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover">
+          <div class="flex flex-1 flex-col p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-900">
+              <span class="rounded bg-emerald-50 px-2 py-0.5">Metabolic Health</span>
+              <span class="text-slate-400">Open-Label Focus</span>
+            </div>
+            <h3 class="mt-2 font-serif text-lg font-bold text-slate-900">Metabolic &amp; Blood Sugar Wellness</h3>
+            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">
+              Check disclosed berberine &amp; Ceylon cinnamon dosages, medication precautions, and honest pricing comparisons.
+            </p>
+            <div class="mt-4 flex flex-col gap-2">
+              <a href="/guides/metabolic-blood-sugar-support/" onclick="if(typeof gtag==='function')gtag('event','goal_card_click',{goal:'metabolic'})" class="rounded-xl bg-[#0e5e43] px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-[#09422f]">
+                Open Metabolic Guide &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Compact Meal & Cookbook Resource Card directly before Find a Product -->
+      <div class="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#dedacf] bg-white p-4 shadow-2xs sm:flex-row sm:items-center sm:p-5">
         <div class="flex items-center gap-4 min-w-0">
           <a href="/cookbook/" target="_blank" rel="noopener noreferrer" class="w-16 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-[#1F4D35] shadow-xs transition hover:opacity-95 sm:w-20">
             <img src="/cookbook/assets/cookbook-02.webp" alt="500 Healthy Recipes and a 30-Day Meal Plan" width="160" height="226" loading="lazy" decoding="async" class="block h-auto w-full object-cover">
@@ -350,9 +441,9 @@
                 Digital Cookbook &bull; $9.90 One-Time
               </span>
             </div>
-            <h2 class="mt-1.5 font-serif text-base font-black text-[#142d29] sm:text-lg">
+            <h3 class="mt-1.5 font-serif text-base font-black text-[#142d29] sm:text-lg">
               500 Healthy Recipes &amp; a 30-Day Meal Plan
-            </h2>
+            </h3>
             <p class="mt-0.5 text-xs text-slate-600">
               Practical whole-food meal prep &amp; weekly shopping lists to support your daily routine.
             </p>
@@ -2378,7 +2469,7 @@
   <section id="guides" aria-labelledby="guides-title" class="scroll-mt-28 border-b border-slate-200 bg-white px-4 py-10 sm:px-6 sm:py-12">
     <div class="mx-auto max-w-7xl">
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="guides-title" class="font-serif text-2xl font-black text-slate-900 sm:text-3xl">Health Guides</h2>
+        <h2 id="guides-title" class="font-serif text-2xl font-black text-slate-900 sm:text-3xl">Featured Articles</h2>
         <a href="/guides/" class="inline-flex min-h-[44px] items-center gap-2 font-bold text-emerald-800 underline underline-offset-4">View All Guides <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="grid gap-5 md:grid-cols-3">
