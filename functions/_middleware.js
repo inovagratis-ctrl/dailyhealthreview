@@ -363,7 +363,14 @@ export async function onRequest(context) {
   if (REDIRECTS_302[path]) {
     const dest = REDIRECTS_302[path];
     const targetUrl = dest.startsWith('http') ? dest : new URL(dest, url.origin).toString();
-    return Response.redirect(targetUrl, 302);
+    return new Response(null, {
+      status: 302,
+      headers: {
+        'Location': targetUrl,
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'no-store'
+      }
+    });
   }
   
   // 2.5 Cookbook R2 Delivery & Stripe Verification Routes

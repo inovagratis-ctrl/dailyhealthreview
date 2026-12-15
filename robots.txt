@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /go/
 Disallow: /protocol
 Disallow: /apothecary
 Disallow: /somatic
@@ -8,33 +7,27 @@ Allow: /cleansesana-review/$
 Disallow: /cleanse
 Disallow: /heart
 Disallow: /arteries
-Disallow: /buy/
 Disallow: /articles/
 Disallow: /official_*
 Disallow: /*TEMPLATE*
 
 User-agent: GPTBot
 Allow: /
-Disallow: /go/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /go/
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /go/
 
 User-agent: Google-Extended
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /go/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /go/
 
 User-agent: Applebot-Extended
 Allow: /
