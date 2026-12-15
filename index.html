@@ -240,24 +240,63 @@
   <!-- 3. HERO SECTION (FULL-WIDTH EDGE-TO-EDGE CLEAN HERO BANNER)               -->
   <!-- ========================================================================= -->
   <section class="border-b border-[#dedacf] bg-[#f8f5ec] px-4 py-8 sm:px-6 sm:py-10">
-    <div class="mx-auto max-w-7xl">
-      <h1 class="max-w-3xl font-serif text-3xl font-black leading-tight text-[#142d29] sm:text-5xl">
-        Compare Supplement Prices &amp; Bundle Options
-      </h1>
-      <p class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
-        See package totals, shipping details and seller terms before you order.
-      </p>
-      <div class="mt-5 flex flex-wrap items-center gap-3">
-        <a href="#rankings" class="rounded-xl bg-[#0e5e43] px-5 py-3 text-center text-sm font-bold text-white hover:bg-[#09422f]">Compare Products &rarr;</a>
-        <form id="home-product-search" class="flex w-full max-w-sm gap-2 sm:w-auto" role="search">
-          <label for="home-product-query" class="sr-only">Search by product name</label>
-          <input id="home-product-query" type="search" required placeholder="Product name" class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm">
-          <button type="submit" class="rounded-xl border border-emerald-800 bg-white px-4 text-sm font-bold text-emerald-900 hover:bg-emerald-50">Search</button>
-        </form>
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <h1 class="max-w-3xl font-serif text-3xl font-black leading-tight text-[#142d29] sm:text-5xl">
+          Compare Supplement Prices &amp; Bundle Options
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+          See package totals, shipping details and seller terms before you order.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <a href="#rankings" class="rounded-xl bg-[#0e5e43] px-5 py-3 text-center text-sm font-bold text-white hover:bg-[#09422f]">Compare Products &rarr;</a>
+          <form id="home-product-search" class="flex w-full max-w-sm gap-2 sm:w-auto" role="search">
+            <label for="home-product-query" class="sr-only">Search by product name</label>
+            <input id="home-product-query" type="search" required placeholder="Product name" class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm">
+            <button type="submit" class="rounded-xl border border-emerald-800 bg-white px-4 text-sm font-bold text-emerald-900 hover:bg-emerald-50">Search</button>
+          </form>
+        </div>
+        <p class="mt-5 text-xs text-slate-600">
+          Independent reviews, research summaries and recipes. <a href="/editorial-standards/" class="font-semibold text-emerald-800 underline">How we review products</a>
+        </p>
       </div>
-      <p class="mt-5 text-xs text-slate-600">
-        Independent reviews, research summaries and recipes. <a href="/editorial-standards/" class="font-semibold text-emerald-800 underline">How we review products</a>
-      </p>
+
+      <aside aria-label="Featured Digital Cookbook" class="lg:col-span-5">
+        <div class="rounded-2xl border border-[#dedacf] bg-white p-4 shadow-md sm:p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-900">
+              Digital Cookbook &bull; Instant PDF
+            </span>
+            <span class="text-sm font-black text-[#0e5e43]">$9.90 One-Time</span>
+          </div>
+
+          <div class="mt-3.5 flex items-center gap-4">
+            <a href="/cookbook/" target="_blank" rel="noopener noreferrer" class="w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-[#1F4D35] shadow-sm transition hover:opacity-95 sm:w-28">
+              <img src="/cookbook/assets/cookbook-02.webp" alt="500 Healthy Recipes &amp; Daily Wellness Pack" width="224" height="316" loading="eager" decoding="async" class="block h-auto w-full object-cover">
+            </a>
+            <div class="min-w-0 flex-1">
+              <h2 class="font-serif text-lg font-black leading-snug text-[#142d29] sm:text-xl">
+                <a href="/cookbook/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0e5e43] transition">
+                  500 Healthy Recipes &amp; Daily Wellness Pack
+                </a>
+              </h2>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                613-page print-ready cookbook with a 30-day meal plan &amp; weekly shopping lists.
+              </p>
+              <div class="mt-2.5 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-700">
+                <span class="rounded-md bg-slate-100 px-2 py-0.5">Instant Download</span>
+                <span class="rounded-md bg-emerald-50 px-2 py-0.5 text-emerald-900">30-Day Guarantee</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <a href="/cookbook/" target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl bg-[#0e5e43] px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-xs transition hover:bg-[#09422f] sm:text-sm">
+              View Digital Cookbook ($9.90) &rarr;
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 
