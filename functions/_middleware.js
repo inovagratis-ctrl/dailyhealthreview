@@ -335,6 +335,18 @@ const affiliateOfferTracking = `<script>
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
+
+  // Permanently retire retired non-US promo route /nutriscan
+  if (path === '/nutriscan' || path.startsWith('/nutriscan/')) {
+    return new Response('Gone', {
+      status: 410,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow'
+      }
+    });
+  }
   
   // 1. Check Permanent 301 Redirects (SEO Canonicals & Clean Architecture)
   if (REDIRECTS_301[path]) {
