@@ -110,7 +110,7 @@
         <a href="/#catalog" class="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 py-2 px-3 rounded-lg hover:bg-slate-50 transition">
           <i class="fa-solid fa-magnifying-glass text-slate-400"></i> Search Products
         </a>
-        <a href="/#rankings" class="hidden xl:inline-flex items-center gap-1.5 bg-[#0e5e43] hover:bg-[#09422f] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition transform hover:-translate-y-0.5">
+        <a href="/#health-goal-selector" class="hidden xl:inline-flex items-center gap-1.5 bg-[#0e5e43] hover:bg-[#09422f] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition transform hover:-translate-y-0.5">
           <i class="fa-solid fa-star text-amber-300 text-xs"></i> Explore Health Goals
         </a>
         <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-controls="mobileMenuDrawer" aria-expanded="false" class="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-emerald-600">
@@ -129,7 +129,7 @@
           <span><i class="fa-solid fa-dna text-amber-700 w-5 mr-2"></i> Cellular Age Quiz (60s)</span>
           <span class="text-[10px] font-bold bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-full">Interactive</span>
         </a>
-        <a href="/#rankings" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#0e5e43] text-white hover:bg-[#09422f] transition">
+        <a href="/#health-goal-selector" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#0e5e43] text-white hover:bg-[#09422f] transition">
           <span><i class="fa-solid fa-star text-amber-300 w-5 mr-2"></i> Explore Health Goals</span>
           <i class="fa-solid fa-chevron-right text-xs text-emerald-100"></i>
         </a>
@@ -297,21 +297,36 @@
             <td class="p-3">$59 (1 bottle) + shipping</td>
             <td class="p-3 font-semibold text-emerald-800">$234 (6 bottles, $39.00/ea) &middot; Free shipping listed</td>
             <td class="p-3">60-Day Guarantee</td>
-            <td class="p-3"><a href="/offers/joint-eternal/" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Review Prices &rarr;</a></td>
+            <td class="p-3">
+              <div class="flex flex-col gap-1.5 items-start">
+                <a href="/offers/joint-eternal/" onclick="if(typeof gtag==='function')gtag('event','guide_offer_click',{guide:'joints',product:'joint-eternal',intent:'compare_packages'})" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Packages &rarr;</a>
+                <a href="/joint-eternal-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'joints',product:'joint-eternal',intent:'read_review'})" class="text-[11px] font-bold text-emerald-800 underline hover:text-emerald-950">Read the Review</a>
+              </div>
+            </td>
           </tr>
           <tr class="hover:bg-slate-50">
             <td class="p-3 font-bold text-slate-900">BioDynamix Joint Genesis<div class="text-[11px] font-normal text-slate-500">Hyaluronic matrix &amp; botanical mobility support</div></td>
             <td class="p-3">$158 (2 bottles, $79/ea) + shipping</td>
             <td class="p-3 font-semibold text-emerald-800">$294 (6 bottles, $49.00/ea) &middot; Free shipping listed</td>
             <td class="p-3">180-Day Guarantee</td>
-            <td class="p-3"><a href="/offers/joint-genesis/" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Review Prices &rarr;</a></td>
+            <td class="p-3">
+              <div class="flex flex-col gap-1.5 items-start">
+                <a href="/offers/joint-genesis/" onclick="if(typeof gtag==='function')gtag('event','guide_offer_click',{guide:'joints',product:'joint-genesis',intent:'compare_packages'})" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Packages &rarr;</a>
+                <a href="/joint-genesis-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'joints',product:'joint-genesis',intent:'read_review'})" class="text-[11px] font-bold text-emerald-800 underline hover:text-emerald-950">Read the Review</a>
+              </div>
+            </td>
           </tr>
           <tr class="hover:bg-slate-50">
             <td class="p-3 font-bold text-slate-900">Advanced Collagen Plus<div class="text-[11px] font-normal text-slate-500">Multi-collagen peptide powder + hyaluronic co-factors</div></td>
             <td class="p-3">$49.95 (1 bag) + shipping</td>
             <td class="p-3 font-semibold text-emerald-800">$249.00 (6 bags, $41.50/ea) &middot; Free U.S. shipping</td>
             <td class="p-3">90-Day Guarantee</td>
-            <td class="p-3"><a href="/offers/advanced-collagen/" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Review Prices &rarr;</a></td>
+            <td class="p-3">
+              <div class="flex flex-col gap-1.5 items-start">
+                <a href="/offers/advanced-collagen/" onclick="if(typeof gtag==='function')gtag('event','guide_offer_click',{guide:'joints',product:'advanced-collagen',intent:'compare_packages'})" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Packages &rarr;</a>
+                <a href="/advanced-collagen-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'joints',product:'advanced-collagen',intent:'read_review'})" class="text-[11px] font-bold text-emerald-800 underline hover:text-emerald-950">Read the Review</a>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -363,13 +378,13 @@
           <span class="text-xs font-semibold text-rose-600 mt-3 flex items-center gap-1 group-hover:translate-x-1 transition">Read Clinical Guide &rarr;</span>
         </a>
 
-        <a href="/offers/neotonics/" class="group p-4 bg-white rounded-xl border border-slate-200/80 hover:border-rose-300 hover:shadow-md transition flex flex-col justify-between">
+        <a href="/neotonics-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'joints',product:'neotonics',intent:'read_review_card'})" class="group p-4 bg-white rounded-xl border border-slate-200/80 hover:border-rose-300 hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Gut-Skin Axis Audit</span>
-            <h4 class="text-sm font-bold text-slate-900 group-hover:text-rose-700 transition mt-2 font-serif">Neotonics Cellular Turnover &amp; Microbiome Audit</h4>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Clinical review of spore-forming probiotic strains that stimulate gut-dermal cellular replacement and dermal firmness.</p>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Ingredient &amp; Label Review</span>
+            <h4 class="text-sm font-bold text-slate-900 group-hover:text-rose-700 transition mt-2 font-serif">Neotonics Cellular Turnover &amp; Microbiome Review</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Independent review of spore-forming probiotic strains for gut-skin cellular support and collagen firmness.</p>
           </div>
-          <span class="text-xs font-semibold text-rose-600 mt-3 flex items-center gap-1 group-hover:translate-x-1 transition">Read Clinical Audit &rarr;</span>
+          <span class="text-xs font-semibold text-rose-600 mt-3 flex items-center gap-1 group-hover:translate-x-1 transition">Read the Review &rarr;</span>
         </a>
       </div>
     </div>
@@ -420,7 +435,7 @@
           <img src="/images/logo-white.png" alt="Daily Health Review" class="h-auto w-[220px]" loading="lazy">
         </a>
         <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-3 font-semibold">
-          <a href="/#rankings" class="hover:underline">Explore Health Goals</a>
+          <a href="/#health-goal-selector" class="hover:underline">Explore Health Goals</a>
           <a href="/guides/" class="hover:underline">Health Guides</a>
           <a href="/claire/" target="_blank" rel="noopener noreferrer" class="hover:underline">Claire's Recipes</a>
           <a href="/about/" class="hover:underline">About Us</a>

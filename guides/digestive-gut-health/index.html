@@ -110,7 +110,7 @@
         <a href="/#catalog" class="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 py-2 px-3 rounded-lg hover:bg-slate-50 transition">
           <i class="fa-solid fa-magnifying-glass text-slate-400"></i> Search Products
         </a>
-        <a href="/#rankings" class="hidden xl:inline-flex items-center gap-1.5 bg-[#0e5e43] hover:bg-[#09422f] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition transform hover:-translate-y-0.5">
+        <a href="/#health-goal-selector" class="hidden xl:inline-flex items-center gap-1.5 bg-[#0e5e43] hover:bg-[#09422f] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition transform hover:-translate-y-0.5">
           <i class="fa-solid fa-star text-amber-300 text-xs"></i> Explore Health Goals
         </a>
         <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-controls="mobileMenuDrawer" aria-expanded="false" class="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-emerald-600">
@@ -129,7 +129,7 @@
           <span><i class="fa-solid fa-dna text-amber-700 w-5 mr-2"></i> Cellular Age Quiz (60s)</span>
           <span class="text-[10px] font-bold bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-full">Interactive</span>
         </a>
-        <a href="/#rankings" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#0e5e43] text-white hover:bg-[#09422f] transition">
+        <a href="/#health-goal-selector" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#0e5e43] text-white hover:bg-[#09422f] transition">
           <span><i class="fa-solid fa-star text-amber-300 w-5 mr-2"></i> Explore Health Goals</span>
           <i class="fa-solid fa-chevron-right text-xs text-emerald-100"></i>
         </a>
@@ -284,21 +284,36 @@
                 <td class="p-3">$69 (1 bottle) + $9 U.S. shipping</td>
                 <td class="p-3 font-semibold text-emerald-800">$234 (6 bottles, $39.00/ea) &middot; Free U.S. shipping</td>
                 <td class="p-3">60-Day Guarantee</td>
-                <td class="p-3"><a href="/offers/cleansesana/" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Offer &rarr;</a></td>
+                <td class="p-3">
+                  <div class="flex flex-col gap-1.5 items-start">
+                    <a href="/offers/cleansesana/" onclick="if(typeof gtag==='function')gtag('event','guide_offer_click',{guide:'digestive',product:'cleansesana',intent:'compare_packages'})" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Packages &rarr;</a>
+                    <a href="/cleansesana-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'digestive',product:'cleansesana',intent:'read_review'})" class="text-[11px] font-bold text-emerald-800 underline hover:text-emerald-950">Read the Review</a>
+                  </div>
+                </td>
               </tr>
               <tr class="hover:bg-slate-50">
                 <td class="p-3 font-bold text-slate-900">SynoGut<div class="text-[11px] font-normal text-slate-500">Multi-fiber, prebiotic &amp; L. acidophilus complex</div></td>
                 <td class="p-3">$158 (2 bottles, $79/ea) &middot; Free U.S. shipping</td>
                 <td class="p-3 font-semibold text-emerald-800">$294 (6 bottles, $49.00/ea) &middot; Free U.S. shipping</td>
                 <td class="p-3">60-Day Guarantee</td>
-                <td class="p-3"><a href="/offers/synogut/" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Offer &rarr;</a></td>
+                <td class="p-3">
+                  <div class="flex flex-col gap-1.5 items-start">
+                    <a href="/offers/synogut/" onclick="if(typeof gtag==='function')gtag('event','guide_offer_click',{guide:'digestive',product:'synogut',intent:'compare_packages'})" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Packages &rarr;</a>
+                    <a href="/synogut-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'digestive',product:'synogut',intent:'read_review'})" class="text-[11px] font-bold text-emerald-800 underline hover:text-emerald-950">Read the Review</a>
+                  </div>
+                </td>
               </tr>
               <tr class="hover:bg-slate-50">
                 <td class="p-3 font-bold text-slate-900">PrimeBiome<div class="text-[11px] font-normal text-slate-500">Gut-skin axis probiotic &amp; soothing herb gummies</div></td>
                 <td class="p-3">$158 (2 bottles, $79/ea) + $9.99 shipping</td>
                 <td class="p-3 font-semibold text-emerald-800">$294 (6 bottles, $49.00/ea) &middot; Free U.S. shipping</td>
                 <td class="p-3">60-Day Guarantee</td>
-                <td class="p-3"><a href="/offers/primebiome/" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Offer &rarr;</a></td>
+                <td class="p-3">
+                  <div class="flex flex-col gap-1.5 items-start">
+                    <a href="/offers/primebiome/" onclick="if(typeof gtag==='function')gtag('event','guide_offer_click',{guide:'digestive',product:'primebiome',intent:'compare_packages'})" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Packages &rarr;</a>
+                    <a href="/primebiome-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'digestive',product:'primebiome',intent:'read_review'})" class="text-[11px] font-bold text-emerald-800 underline hover:text-emerald-950">Read the Review</a>
+                  </div>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -352,7 +367,7 @@
           <img src="/images/logo-white.png" alt="Daily Health Review" class="h-auto w-[220px]" loading="lazy">
         </a>
         <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-3 font-semibold">
-          <a href="/#rankings" class="hover:underline">Explore Health Goals</a>
+          <a href="/#health-goal-selector" class="hover:underline">Explore Health Goals</a>
           <a href="/guides/" class="hover:underline">Health Guides</a>
           <a href="/claire/" target="_blank" rel="noopener noreferrer" class="hover:underline">Claire's Recipes</a>
           <a href="/about/" class="hover:underline">About Us</a>

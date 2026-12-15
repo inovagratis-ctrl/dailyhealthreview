@@ -110,7 +110,7 @@
         <a href="/#catalog" class="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 py-2 px-3 rounded-lg hover:bg-slate-50 transition">
           <i class="fa-solid fa-magnifying-glass text-slate-400"></i> Search Products
         </a>
-        <a href="/#rankings" class="hidden xl:inline-flex items-center gap-1.5 bg-[#0e5e43] hover:bg-[#09422f] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition transform hover:-translate-y-0.5">
+        <a href="/#health-goal-selector" class="hidden xl:inline-flex items-center gap-1.5 bg-[#0e5e43] hover:bg-[#09422f] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-sm transition transform hover:-translate-y-0.5">
           <i class="fa-solid fa-star text-amber-300 text-xs"></i> Explore Health Goals
         </a>
         <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-controls="mobileMenuDrawer" aria-expanded="false" class="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:text-emerald-700 hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-emerald-600">
@@ -129,7 +129,7 @@
           <span><i class="fa-solid fa-dna text-amber-700 w-5 mr-2"></i> Cellular Age Quiz (60s)</span>
           <span class="text-[10px] font-bold bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-full">Interactive</span>
         </a>
-        <a href="/#rankings" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#0e5e43] text-white hover:bg-[#09422f] transition">
+        <a href="/#health-goal-selector" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#0e5e43] text-white hover:bg-[#09422f] transition">
           <span><i class="fa-solid fa-star text-amber-300 w-5 mr-2"></i> Explore Health Goals</span>
           <i class="fa-solid fa-chevron-right text-xs text-emerald-100"></i>
         </a>
@@ -314,7 +314,12 @@
             <td class="p-3">$138 (2 bottles, $69/ea) + shipping</td>
             <td class="p-3 font-semibold text-emerald-800">$294 (6-month supply, $49/ea) &middot; Free shipping listed</td>
             <td class="p-3">60-Day Guarantee</td>
-            <td class="p-3"><a href="/offers/yusleep/" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Review Prices &rarr;</a></td>
+            <td class="p-3">
+              <div class="flex flex-col gap-1.5 items-start">
+                <a href="/offers/yusleep/" onclick="if(typeof gtag==='function')gtag('event','guide_offer_click',{guide:'sleep',product:'yusleep',intent:'compare_packages'})" class="inline-flex items-center rounded-lg bg-[#0e5e43] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#09422f]">Compare Packages &rarr;</a>
+                <a href="/yusleep-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'sleep',product:'yusleep',intent:'read_review'})" class="text-[11px] font-bold text-emerald-800 underline hover:text-emerald-950">Read the Review</a>
+              </div>
+            </td>
           </tr>
           <tr class="hover:bg-slate-50">
             <td class="p-3 font-bold text-slate-900">Single-Ingredient Magnesium<div class="text-[11px] font-normal text-slate-500">Glycinate or L-Threonate label check</div></td>
@@ -373,13 +378,13 @@
           <span class="text-xs font-semibold text-indigo-600 mt-3 flex items-center gap-1 group-hover:translate-x-1 transition">Explore Protocol &rarr;</span>
         </a>
 
-        <a href="/offers/yusleep/" class="group p-4 bg-white rounded-xl border border-slate-200/80 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between">
+        <a href="/yusleep-review/" onclick="if(typeof gtag==='function')gtag('event','guide_review_click',{guide:'sleep',product:'yusleep',intent:'read_review_card'})" class="group p-4 bg-white rounded-xl border border-slate-200/80 hover:border-indigo-300 hover:shadow-md transition flex flex-col justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded">Supplement Evaluation</span>
-            <h4 class="text-sm font-bold text-slate-900 group-hover:text-indigo-700 transition mt-2 font-serif">YuSleep Deep Rest Botanical Formulation Audit</h4>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Clinical review of non-habit-forming botanical sleep precursors and GABA-supportive phytocompounds.</p>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2 py-0.5 rounded">Ingredient &amp; Safety Review</span>
+            <h4 class="text-sm font-bold text-slate-900 group-hover:text-indigo-700 transition mt-2 font-serif">YuSleep Botanical Formulation Review</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Independent ingredient review of non-habit-forming botanical sleep precursors and label dosing.</p>
           </div>
-          <span class="text-xs font-semibold text-indigo-600 mt-3 flex items-center gap-1 group-hover:translate-x-1 transition">Read Clinical Audit &rarr;</span>
+          <span class="text-xs font-semibold text-indigo-600 mt-3 flex items-center gap-1 group-hover:translate-x-1 transition">Read the Review &rarr;</span>
         </a>
       </div>
     </div>
@@ -430,7 +435,7 @@
           <img src="/images/logo-white.png" alt="Daily Health Review" class="h-auto w-[220px]" loading="lazy">
         </a>
         <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-3 font-semibold">
-          <a href="/#rankings" class="hover:underline">Explore Health Goals</a>
+          <a href="/#health-goal-selector" class="hover:underline">Explore Health Goals</a>
           <a href="/guides/" class="hover:underline">Health Guides</a>
           <a href="/claire/" target="_blank" rel="noopener noreferrer" class="hover:underline">Claire's Recipes</a>
           <a href="/about/" class="hover:underline">About Us</a>
