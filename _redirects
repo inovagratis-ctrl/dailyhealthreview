@@ -1,3 +1,7 @@
+# --- Short Cookbook Redirects ---
+/500 /cookbook/ 302
+/500/ /cookbook/ 302
+
 # --- Showcase to Offers 301 Redirects ---
 /showcase/advanced-amino/ /offers/advanced-amino/ 301
 /showcase/advanced-amino /offers/advanced-amino/ 301
@@ -568,4 +572,3 @@
 /go/glucosana-de https://myglucosana.com/glucosana-pdp-fe?aff=eusimar72&cam=dhr 302
 /go/glucosana-de-vsl https://myglucosana.com/glucosana-vsl-fe?aff=eusimar72&cam=dhr 302
 /go/glucosana-fr https://myglucosana.com/fr/glucosana-pdp-fe?aff=eusimar72&cam=dhr 302
-# --- Showcase to Offers 301 Redirects ---
