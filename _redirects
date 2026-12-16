@@ -1,6 +1,8 @@
 # --- Short Cookbook Redirects ---
 /500 /cookbook/ 302
 /500/ /cookbook/ 302
+/go/nervesana https://nervesana.com/en/nervesana-pdp-fe?aff=eusimar72&cam=dhr 302
+/nervesana https://nervesana.com/en/nervesana-pdp-fe?aff=eusimar72&cam=dhr 302
 
 # --- Showcase to Offers 301 Redirects ---
 /showcase/advanced-amino/ /offers/advanced-amino/ 301

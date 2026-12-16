@@ -151,6 +151,8 @@ const REDIRECTS_302 = {
   "/go/glucotrust-noex": "https://getglucotrust.me/discovery-noex?aff_id=415194&subid=dhr",
   "/go/glucotrust-noau": "https://getglucotrust.me/discovery-noau?aff_id=415194&subid=dhr",
   "/go/glucosana": "https://myglucosana.com/en/glucosana-pdp-fe?aff=eusimar72&cam=dhr",
+  "/go/nervesana": "https://nervesana.com/en/nervesana-pdp-fe?aff=eusimar72&cam=dhr",
+  "/nervesana": "https://nervesana.com/en/nervesana-pdp-fe?aff=eusimar72&cam=dhr",
   "/go/glucosana-cart": "https://myglucosana.com/en/glucosana-dtc-bb-fe?aff=eusimar72&cam=dhr",
   "/go/glucosana-de": "https://myglucosana.com/glucosana-pdp-fe?aff=eusimar72&cam=dhr",
   "/go/glucosana-de-vsl": "https://myglucosana.com/glucosana-vsl-fe?aff=eusimar72&cam=dhr",
