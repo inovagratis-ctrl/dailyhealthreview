@@ -1,11 +1,11 @@
 # --- Short Cookbook Redirects ---
 /500 /cookbook/ 302
 /500/ /cookbook/ 302
-/go/nervesana https://nervesana.com/en/nervesana-pdp-fe?aff=eusimar72&cam=dhr 302
-/go/nervesana-de https://nervesana.com/nervesana-pdp-fe?aff=eusimar72&cam=dhr 302
-/go/nervesana-es https://nervesana.com/es/nervesana-pdp-fe?aff=eusimar72&cam=dhr 302
-/go/nervesana-fr https://nervesana.com/fr/nervesana-pdp-fe?aff=eusimar72&cam=dhr 302
-/nervesana https://nervesana.com/en/nervesana-pdp-fe?aff=eusimar72&cam=dhr 302
+/go/nervesana https://nervesana.com/en/nervesana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
+/go/nervesana-de https://nervesana.com/nervesana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
+/go/nervesana-es https://nervesana.com/es/nervesana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
+/go/nervesana-fr https://nervesana.com/fr/nervesana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
+/nervesana https://nervesana.com/en/nervesana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
 
 # --- Showcase to Offers 301 Redirects ---
 /showcase/advanced-amino/ /offers/advanced-amino/ 301
@@ -188,14 +188,14 @@
 /go/vigorsana-cart https://myvigorsana.com/en/vigorsana-pdp-fe?aff=eusimar72&cam=dhr 302
 /go/vigorsana-en https://myvigorsana.com/en/vigorsana-pdp-fe?aff=eusimar72&cam=dhr 302
 /go/vigorsana-fr https://myvigorsana.com/fr/vigorsana-pdp-fe?aff=eusimar72&cam=dhr 302
-/go/slimsana https://myslimsana.com/en/slimsana-pdp-fe?aff=eusimar72&cam=dhr 302
-/slimsana https://myslimsana.com/en/slimsana-pdp-fe?aff=eusimar72&cam=dhr 302
+/go/slimsana https://myslimsana.com/en/slimsana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
+/slimsana https://myslimsana.com/en/slimsana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
 /go/slimsana-2bo https://myslimsana.com/en/slimsana-pdp-fe-2bo?aff=eusimar72&cam=dhr 302
 /go/slimsana-cart https://myslimsana.com/en/slimsana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
 /go/slimsana-cart-2bo https://myslimsana.com/en/slimsana-dtc-bb-fe-2bo?aff=eusimar72&cam=dhr 302
-/go/slimsana-fr https://myslimsana.com/fr/slimsana-pdp-fe?aff=eusimar72&cam=dhr 302
+/go/slimsana-fr https://myslimsana.com/fr/slimsana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
 /go/slimsana-fr-cart https://myslimsana.com/fr/slimsana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
-/go/slimsana-de https://myslimsana.com/slimsana-pdp-fe?aff=eusimar72&cam=dhr 302
+/go/slimsana-de https://myslimsana.com/slimsana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
 /go/slimsana-de-vsl https://myslimsana.com/slimsana-vsl-fe?aff=eusimar72&cam=dhr 302
 /go/slimsana-de-cart https://myslimsana.com/slimsana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
 /go/nagano https://06fe0-8qxlbmeo9jfi-fx24x4f.hop.clickbank.net 302
@@ -572,8 +572,8 @@
 /go/pineal-xt https://pxt.pinealxt.com/byg/presentation/tsl.php?aff_id=12162&subid=dhr 302
 /go/pinealxt https://pxt.pinealxt.com/byg/presentation/tsl.php?aff_id=12162&subid=dhr 302
 /go/mitolyn https://hop.clickbank.net/?affiliate=eusimar72&vendor=mitolyn 302
-/go/glucosana https://myglucosana.com/en/glucosana-pdp-fe?aff=eusimar72&cam=dhr 302
+/go/glucosana https://myglucosana.com/en/glucosana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
 /go/glucosana-cart https://myglucosana.com/en/glucosana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
-/go/glucosana-de https://myglucosana.com/glucosana-pdp-fe?aff=eusimar72&cam=dhr 302
+/go/glucosana-de https://myglucosana.com/glucosana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
 /go/glucosana-de-vsl https://myglucosana.com/glucosana-vsl-fe?aff=eusimar72&cam=dhr 302
-/go/glucosana-fr https://myglucosana.com/fr/glucosana-pdp-fe?aff=eusimar72&cam=dhr 302
+/go/glucosana-fr https://myglucosana.com/fr/glucosana-dtc-bb-fe?aff=eusimar72&cam=dhr 302
